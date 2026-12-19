@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="یاسین فۆن">
+<title>یاسین فۆن ئیسماوا - سیستەمی قەرز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #070a12;
+  --surface-1: rgba(15, 22, 38, 0.72);
+  --surface-2: rgba(23, 33, 56, 0.85);
+  --card-glass: rgba(15, 23, 42, 0.72);
+  --card-border: rgba(148, 163, 184, 0.16);
+  --card-border-strong: rgba(251, 191, 36, 0.28);
+  --input-bg: rgba(9, 14, 26, 0.88);
+  --gold: #f59e0b;
+  --gold-light: #fcd34d;
+  --blue-accent: #6366f1;
+  --cyan-accent: #38bdf8;
+  --emerald: #10b981;
+  --danger: #ef4444;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --ring: 0 0 0 3px rgba(245, 158, 11, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Naskh Arabic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 85% -5%, rgba(99, 102, 241, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 10% 12%, rgba(245, 158, 11, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 105%, rgba(16, 185, 129, 0.09) 0%, transparent 65%);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding-bottom: 98px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+}
+
+header {
+  background: rgba(7, 10, 18, 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--card-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(245, 158, 11, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.brand-text h1 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ffffff 0%, #fde68a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+
+.brand-text p {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-security {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--gold-light);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.badge-live {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 18px 14px;
+}
+
+.hero-card {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 45%),
+    linear-gradient(145deg, rgba(17, 25, 45, 0.92) 0%, rgba(9, 13, 24, 0.95) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border-strong);
+  border-radius: 26px;
+  padding: 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), var(--cyan-accent), var(--emerald), transparent);
+}
+
+.hero-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hero-amount {
+  font-size: 2.05rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ffffff 10%, var(--gold-light) 95%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--card-border);
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-pill strong {
+  color: #ffffff;
+}
+
+.backup-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn-backup,
+.btn-restore-backup {
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.btn-backup:active,
+.btn-restore-backup:active,
+.btn-submit:active,
+.chip-btn:active,
+.nav-item:active {
+  transform: scale(0.98);
+}
+
+.btn-backup {
+  background: rgba(99, 102, 241, 0.14);
+  color: #c7d2fe;
+  border: 1px solid rgba(99, 102, 241, 0.34);
+}
+
+.btn-restore-backup {
+  background: rgba(16, 185, 129, 0.13);
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.34);
+}
+
+.glass-panel {
+  background: var(--card-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.panel-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+  color-scheme: dark;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-control:focus {
+  border-color: var(--gold);
+  box-shadow: var(--ring);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #070a12;
+  border: none;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 12px 26px -10px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.search-wrapper {
+  position: relative;
+  margin-bottom: 11px;
+}
+
+.search-wrapper input {
+  width: 100%;
+  padding: 13px 42px 13px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background: var(--card-glass);
+  backdrop-filter: blur(14px);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.search-wrapper input:focus {
+  border-color: var(--cyan-accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.search-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.chips-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.chips-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-btn {
+  border: 1px solid var(--card-border);
+  background: var(--card-glass);
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip-btn.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(56, 189, 248, 0.18));
+  color: #e0f2fe;
+  border-color: rgba(125, 211, 252, 0.45);
+}
+
+.debt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.album-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.album-header {
+  padding: 16px 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.album-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.customer-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.phone-chip {
+  font-size: 0.71rem;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 1px 8px;
+  border-radius: 999px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.album-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.progress-wrap {
+  margin-top: 4px;
+  width: 100%;
+  max-width: 245px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.69rem;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #38bdf8);
+  border-radius: 999px;
+}
+
+.album-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.debt-price {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  background: rgba(245, 158, 11, 0.12);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  white-space: nowrap;
+}
+
+.archive-card .debt-price {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.toggle-icon {
+  font-size: 0.73rem;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.album-body {
+  display: none;
+  padding: 0 15px 15px 15px;
+  border-top: 1px solid var(--card-border);
+  background: rgba(7, 11, 20, 0.52);
+}
+
+.album-card.open .album-body {
+  display: block;
+}
+
+.album-actions-top {
+  display: flex;
+  gap: 7px;
+  padding: 12px 0 8px 0;
+  flex-wrap: wrap;
+}
+
+.btn-quick-add,
+.btn-phone,
+.btn-invoice,
+.btn-copy,
+.btn-edit,
+.btn-partial,
+.btn-restore,
+.btn-whatsapp,
+.btn-paid,
+.btn-delete-active {
+  padding: 7px 11px;
+  border-radius: 11px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-quick-add { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
+.btn-phone { background: rgba(148, 163, 184, 0.14); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.3); }
+.btn-invoice { background: rgba(245, 158, 11, 0.15); color: var(--gold-light); border: 1px solid rgba(245, 158, 11, 0.35); }
+.btn-copy { background: rgba(168, 85, 247, 0.15); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.34); }
+.btn-edit { background: rgba(251, 191, 36, 0.13); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.32); }
+.btn-partial { background: rgba(99, 102, 241, 0.16); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.35); }
+.btn-restore { background: rgba(245, 158, 11, 0.15); color: var(--gold-light); border: 1px solid rgba(245, 158, 11, 0.35); }
+.btn-whatsapp { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+.btn-paid { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+.btn-delete-active { background: rgba(220, 38, 38, 0.2); color: #fecaca; border: 1px solid rgba(220, 38, 38, 0.44); }
+
+.album-item {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 12px 13px;
+  margin-top: 9px;
+}
+
+.album-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.album-item-title { font-size: 0.88rem; color: #f1f5f9; font-weight: 700; }
+.album-item-price-box { text-align: left; white-space: nowrap; }
+.album-item-price { font-size: 0.85rem; color: var(--gold-light); font-weight: 700; }
+.archive-card .album-item-price { color: #6ee7b7; }
+.album-item-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+.payments-log {
+  margin: 8px 0;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px dashed rgba(16, 185, 129, 0.28);
+  font-size: 0.76rem;
+  color: #a7f3d0;
+}
+
+.payments-log-title { font-weight: 700; margin-bottom: 4px; color: var(--emerald); }
+.payment-row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+
+.album-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 9px;
+  flex-wrap: wrap;
+}
+
+.debt-date { font-size: 0.75rem; color: var(--text-muted); }
+.action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.empty-box {
+  text-align: center;
+  padding: 40px 18px;
+  background: var(--card-glass);
+  border-radius: 20px;
+  border: 1px dashed var(--card-border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  max-width: 572px;
+  margin: 0 auto;
+  background: rgba(10, 15, 28, 0.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 7px 6px calc(7px + env(safe-area-inset-bottom) * 0.25);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  z-index: 150;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 15px;
+}
+
+.nav-item span:first-child { font-size: 1.08rem; }
+.nav-item.active { color: var(--gold-light); background: rgba(245, 158, 11, 0.16); }
+
+.toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #f8fafc;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.toast-undo-btn {
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Lock Screen */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18), rgba(7, 10, 18, 0.98) 65%);
+  backdrop-filter: blur(22px);
+  z-index: 500;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lock-screen.active { display: flex; }
+
+.lock-box {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.lock-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 0 auto 12px;
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 14px 32px rgba(245, 158, 11, 0.25);
+}
+
+.lock-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.lock-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; }
+.lock-sub { font-size: 0.82rem; color: var(--text-muted); margin: 4px 0 18px; }
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pin-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 191, 36, 0.5);
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.pin-dot.filled {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: scale(1.1);
+}
+
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.pin-key {
+  height: 58px;
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pin-key:active { background: rgba(245, 158, 11, 0.22); transform: scale(0.96); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 14, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 220;
+  overflow-y: auto;
+}
+
+.modal-backdrop.active { display: flex; }
+
+.modal-card {
+  width: 100%;
+  max-width: 445px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-title { font-size: 1.02rem; font-weight: 700; color: var(--gold-light); margin-bottom: 6px; }
+.modal-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
+.modal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+.btn-cancel { flex: 1; padding: 11px; border-radius: 13px; border: 1px solid var(--card-border); background: #090e1a; color: var(--text-main); font-weight: 700; cursor: pointer; }
+.btn-confirm-pay { flex: 1.4; padding: 11px; border-radius: 13px; border: none; background: linear-gradient(135deg, #10b981, #059669); color: #052e16; font-weight: 700; cursor: pointer; }
+.btn-danger-outline { flex: 1; padding: 11px; border-radius: 13px; border: 1px solid rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.15); color: #fca5a5; font-weight: 700; cursor: pointer; }
+.btn-download-png { flex: 1.2; padding: 11px; border-radius: 13px; border: 1px solid rgba(56, 189, 248, 0.42); background: rgba(56, 189, 248, 0.16); color: #bae6fd; font-weight: 700; cursor: pointer; }
+.btn-print-pdf { flex: 1.2; padding: 11px; border-radius: 13px; border: none; background: linear-gradient(135deg, #fbbf24, #d97706); color: #070a12; font-weight: 700; cursor: pointer; }
+
+.invoice-sheet { background: #ffffff; color: #0f172a; border-radius: 16px; padding: 16px; border: 2px solid #d97706; }
+.invoice-top { display: flex; align-items: center; gap: 12px; border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 12px; }
+.invoice-logo { width: 58px; height: 58px; border-radius: 14px; overflow: hidden; border: 2px solid #f59e0b; flex-shrink: 0; background: #fef3c7; display: flex; align-items: center; justify-content: center; }
+.invoice-logo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.invoice-shop h2 { font-size: 1.05rem; font-weight: 700; color: #090d16; }
+.invoice-shop p { font-size: 0.76rem; color: #475569; }
+.invoice-meta { font-size: 0.82rem; margin-bottom: 12px; display: grid; gap: 4px; }
+.invoice-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 12px; }
+.invoice-table th, .invoice-table td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: right; }
+.invoice-table th { background: #f1f5f9; }
+.invoice-summary { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; display: grid; gap: 4px; }
+.invoice-summary strong { color: #92400e; }
+.invoice-foot { margin-top: 10px; text-align: center; font-size: 0.74rem; color: #64748b; }
+
+@media print {
+  body * { visibility: hidden; }
+  #invoiceModal, #invoiceModal * { visibility: visible; }
+  #invoiceModal { position: fixed; inset: 0; background: #ffffff; padding: 0; display: block !important; }
+  .modal-card { max-width: 100%; box-shadow: none; border: none; background: #ffffff; padding: 0; }
+  .modal-actions, .invoice-modal-header { display: none !important; }
+  .invoice-sheet { border: 1px solid #94a3b8; }
+}
+</style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen" aria-live="polite">
+  <div class="lock-box">
+    <div class="lock-avatar">
+      <img src="./1797642700036.jpg" alt="یاسین فۆن ئیسماوا" onerror="this.onerror=null;this.src='1797642700036.jpg';">
+    </div>
+    <div class="lock-title">یاسین فۆن ئیسماوا</div>
+    <div class="lock-sub" id="lockSubText">پین کۆدی ٤ ژمارەیی بنووسە بۆ کردنەوە</div>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad" id="pinPad">
+      <button type="button" class="pin-key" data-pin="1">1</button>
+      <button type="button" class="pin-key" data-pin="2">2</button>
+      <button type="button" class="pin-key" data-pin="3">3</button>
+      <button type="button" class="pin-key" data-pin="4">4</button>
+      <button type="button" class="pin-key" data-pin="5">5</button>
+      <button type="button" class="pin-key" data-pin="6">6</button>
+      <button type="button" class="pin-key" data-pin="7">7</button>
+      <button type="button" class="pin-key" data-pin="8">8</button>
+      <button type="button" class="pin-key" data-pin="9">9</button>
+      <button type="button" class="pin-key" data-pin="clear">C</button>
+      <button type="button" class="pin-key" data-pin="0">0</button>
+      <button type="button" class="pin-key" data-pin="back">⌫</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">
+      <img src="./1797642700036.jpg" alt="وێنەی یاسین فۆن ئیسماوا" onerror="this.onerror=null;this.src='1797642700036.jpg';">
+    </div>
+    <div class="brand-text">
+      <h1>یاسین فۆن ئیسماوا</h1>
+      <p>بەڕێوەبردنی قەرز و فرۆشتن</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn-security" id="pinSettingsBtn">🔑 PIN</button>
+    <span class="badge-live">● ئۆفلاین</span>
+  </div>
+</header>
+
+<div class="toast" id="toastEl" role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button type="button" class="toast-undo-btn" id="toastUndoBtn" style="display:none;">↩ پاشگەزبوونەوە</button>
+</div>
+
+<div class="container">
+  <div class="hero-card">
+    <div class="hero-label" id="heroLabel">کۆی گشتی قەرزی ماوە لە لای کڕیاران</div>
+    <div class="hero-amount" id="totalAmount">0 دینار</div>
+    <div class="hero-stats">
+      <div class="stat-pill"><span>📁 ژمارەی ئەلبووم:</span><strong id="totalCount">0</strong></div>
+      <div class="stat-pill"><span>📊 ڕێژەی واسڵ:</span><strong id="overallProgressText">0%</strong></div>
+      <div class="stat-pill"><span>🏪 لق:</span><strong>ئیسماوا</strong></div>
+    </div>
+  </div>
+
+  <div class="backup-bar" id="backupBar">
+    <button type="button" class="btn-backup" id="exportBackupBtn">📤 هەناردە (JSON)</button>
+    <button type="button" class="btn-restore-backup" id="importBackupBtn">📥 هاوردە (JSON)</button>
+    <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+  </div>
+
+  <div class="glass-panel" id="formPanel">
+    <div class="panel-title">✨ تۆمارکردنی قەرزی نوێ (یان زیادکردن بۆ ئەلبووم)</div>
+    <form id="debtForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="customerName">ناوی تەواوی قەرزدار (ئەلبووم)</label>
+          <input type="text" id="customerName" list="customerSuggestions" class="form-control" placeholder="نموونە: کاروان ئەحمەد" required>
+          <datalist id="customerSuggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">ژمارەی واتسئەپ (بەپێی ویست)</label>
+          <input type="tel" id="customerPhone" class="form-control" placeholder="0750xxxxxxx" dir="ltr">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="itemBought">جۆری کاڵا (چی کڕیوە؟)</label>
+        <input type="text" id="itemBought" class="form-control" placeholder="نموونە: ئایفۆن ١٤ پڕۆ / شاحینەی ئەسڵی" required>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="debtAmount">بڕی قەرز (دینار)</label>
+          <input type="number" id="debtAmount" class="form-control" placeholder="نموونە: 50000" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="debtDate">بەرواری کڕین</label>
+          <input type="date" id="debtDate" class="form-control" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">+ زیادکردن بۆ ئەلبوومی قەرزدار</button>
+    </form>
+  </div>
+
+  <div class="search-wrapper">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="گەڕان بەدوای ناو، ژمارە مۆبایل یان جۆری کاڵا...">
+  </div>
+
+  <div class="chips-bar" id="chipsBar">
+    <button type="button" class="chip-btn active" data-filter="all">هەموو</button>
+    <button type="button" class="chip-btn" data-filter="high">قەرزی زۆر</button>
+    <button type="button" class="chip-btn" data-filter="partial">بەشێک دراو</button>
+    <button type="button" class="chip-btn" data-filter="phone">خاوەن ژمارە</button>
+  </div>
+
+  <div class="debt-list" id="debtList"></div>
+</div>
+
+<nav class="bottom-nav" aria-label="هاتوچۆی خێرا">
+  <button type="button" class="nav-item active" data-nav="active"><span>📁</span><span>قەرزەکان</span></button>
+  <button type="button" class="nav-item" data-nav="add"><span>➕</span><span>زیادکردن</span></button>
+  <button type="button" class="nav-item" data-nav="archive"><span>✅</span><span>ئەرشیف</span></button>
+  <button type="button" class="nav-item" data-nav="backup"><span>💾</span><span>باکئەپ</span></button>
+</nav>
+
+<div class="modal-backdrop" id="pinModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-title">🔑 ڕێکخستنی قفڵی PIN</div>
+    <div class="modal-sub">٤ ژمارە دابنێ بۆ قفڵکردنی ئەپەکە کاتێک کەسێکی تر مۆبایلەکە بگرێت.</div>
+    <form id="pinForm">
+      <div class="form-group">
+        <label for="newPinInput">PIN کۆدی نوێ (٤ ژمارە)</label>
+        <input type="password" id="newPinInput" class="form-control" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="نموونە: 1234" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="cancelPinModalBtn">داخستن</button>
+        <button type="button" class="btn-danger-outline" id="disablePinBtn" style="display:none;">لابردنی PIN</button>
+        <button type="submit" class="btn-confirm-pay">✓ پاشەکەوتکردن</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="partialModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-title">💵 واسڵکردنی بەشێک لە قەرز</div>
+    <div class="modal-sub" id="partialModalInfo"></div>
+    <form id="partialForm">
+      <div class="form-group">
+        <label for="partialAmount">بڕی دراو (دینار)</label>
+        <input type="number" id="partialAmount" class="form-control" placeholder="نموونە: 20000" min="1" required>
+      </div>
+      <div class="form-group">
+        <label for="partialDate">بەرواری دانەوە</label>
+        <input type="date" id="partialDate" class="form-control" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="cancelPartialBtn">پاشگەزبوونەوە</button>
+        <button type="submit" class="btn-confirm-pay">✓ تۆمارکردنی بڕی دراو</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editDebtModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-title">✏️ دەستکاریکردنی قەرز</div>
+    <div class="modal-sub">ناو، ژمارە، کاڵا یان بڕی قەرز چاک بکە بەبێ سڕینەوە.</div>
+    <form id="editDebtForm">
+      <div class="grid-2">
+        <div class="form-group"><label for="editNameInput">ناوی کڕیار</label><input type="text" id="editNameInput" class="form-control" required></div>
+        <div class="form-group"><label for="editDebtPhoneInput">ژمارەی واتسئەپ</label><input type="tel" id="editDebtPhoneInput" class="form-control" dir="ltr"></div>
+      </div>
+      <div class="form-group"><label for="editItemInput">جۆری کاڵا</label><input type="text" id="editItemInput" class="form-control" required></div>
+      <div class="grid-2">
+        <div class="form-group"><label for="editOriginalInput">کۆی سەرەکی (دینار)</label><input type="number" id="editOriginalInput" class="form-control" min="1" required></div>
+        <div class="form-group"><label for="editDateInput">بەرواری کڕین</label><input type="date" id="editDateInput" class="form-control" required></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="cancelEditDebtBtn">پاشگەزبوونەوە</button>
+        <button type="submit" class="btn-confirm-pay">✓ پاشەکەوتکردن</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="phoneModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-title">📞 ژمارەی واتسئەپی کڕیار</div>
+    <div class="modal-sub" id="phoneModalInfo"></div>
+    <form id="phoneForm">
+      <div class="form-group"><label for="editPhoneInput">ژمارە مۆبایل</label><input type="tel" id="editPhoneInput" class="form-control" placeholder="0750xxxxxxx" dir="ltr"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="cancelPhoneBtn">پاشگەزبوونەوە</button>
+        <button type="submit" class="btn-confirm-pay">✓ پاشەکەوتکردن</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="invoiceModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="invoice-modal-header">
+      <div class="modal-title">🧾 پسوولەی فەرمی ئەلبووم</div>
+      <div class="modal-sub">دەتوانیت وەک وێنە (PNG) دایبگریت یان بە PDF / چاپەر چاپ بکەیت.</div>
+    </div>
+    <div class="invoice-sheet" id="invoiceSheet"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closeInvoiceBtn">داخستن</button>
+      <button type="button" class="btn-download-png" id="downloadInvoicePngBtn">🖼 وێنە (PNG)</button>
+      <button type="button" class="btn-print-pdf" id="printInvoicePdfBtn">🖨 چاپ / PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var LOGO_SRC = "./1797642700036.jpg";
+  var PIN_KEY = "yasin_phone_pin_v1";
+
+  function getTodayString() {
+    var now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  }
+
+  var dateInput = document.getElementById("debtDate");
+  if (dateInput) dateInput.value = getTodayString();
+
+  var storageKey = "yasin_phone_debts_v3";
+  var archiveStorageKey = "yasin_phone_debts_paid_v3";
+
+  var debts = [];
+  var paidArchive = [];
+  var openAlbums = {};
+  var openArchiveAlbums = {};
+  var currentTab = "active";
+  var currentChip = "all";
+  var activePartialDebtId = null;
+  var activeEditDebtId = null;
+  var activePhoneKey = null;
+  var activeInvoiceGroup = null;
+  var activeInvoiceIsArchive = false;
+  var toastTimer = null;
+  var lastDeletedSnapshot = null;
+
+  var toastEl = document.getElementById("toastEl");
+  var toastTextEl = document.getElementById("toastText");
+  var toastUndoBtn = document.getElementById("toastUndoBtn");
+
+  function showToast(msg, undoData) {
+    if (!toastEl || !toastTextEl) return;
+    toastTextEl.textContent = msg;
+    lastDeletedSnapshot = undoData || null;
+    toastUndoBtn.style.display = undoData ? "inline-block" : "none";
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toastEl.classList.remove("show");
+      lastDeletedSnapshot = null;
+    }, undoData ? 8000 : 2400);
+  }
+
+  toastUndoBtn.addEventListener("click", function() {
+    if (!lastDeletedSnapshot) return;
+    if (lastDeletedSnapshot.source === "active") {
+      debts.unshift(lastDeletedSnapshot.record);
+      openAlbums[normalizeName(lastDeletedSnapshot.record.name).toLowerCase()] = true;
+    } else if (lastDeletedSnapshot.source === "archive") {
+      paidArchive.unshift(lastDeletedSnapshot.record);
+      openArchiveAlbums[normalizeName(lastDeletedSnapshot.record.name).toLowerCase()] = true;
+    }
+    lastDeletedSnapshot = null;
+    toastEl.classList.remove("show");
+    saveAndRender();
+    showToast("قەرزەکە گەڕێندرایەوە ↩");
+  });
+
+  // PIN Lock Logic
+  var lockScreen = document.getElementById("lockScreen");
+  var lockSubText = document.getElementById("lockSubText");
+  var pinDots = document.querySelectorAll("#pinDots .pin-dot");
+  var pinSettingsBtn = document.getElementById("pinSettingsBtn");
+  var pinModal = document.getElementById("pinModal");
+  var pinForm = document.getElementById("pinForm");
+  var newPinInput = document.getElementById("newPinInput");
+  var cancelPinModalBtn = document.getElementById("cancelPinModalBtn");
+  var disablePinBtn = document.getElementById("disablePinBtn");
+  var enteredPin = "";
+
+  function getSavedPin() {
+    try { return localStorage.getItem(PIN_KEY) || ""; } catch (e) { return ""; }
+  }
+
+  function updatePinDots() {
+    for (var i = 0; i < pinDots.length; i++) {
+      pinDots[i].classList.toggle("filled", i < enteredPin.length);
+    }
+  }
+
+  function refreshPinButton() {
+    var hasPin = !!getSavedPin();
+    pinSettingsBtn.textContent = hasPin ? "🔒 قفڵ" : "🔑 PIN";
+    disablePinBtn.style.display = hasPin ? "inline-block" : "none";
+  }
+
+  function lockApp() {
+    if (!getSavedPin()) return;
+    enteredPin = "";
+    updatePinDots();
+    lockSubText.textContent = "پین کۆدی ٤ ژمارەیی بنووسە بۆ کردنەوە";
+    lockScreen.classList.add("active");
+  }
+
+  if (getSavedPin()) lockApp();
+  refreshPinButton();
+
+  document.getElementById("pinPad").addEventListener("click", function(e) {
+    var key = e.target.getAttribute("data-pin");
+    if (!key) return;
+    if (key === "clear") { enteredPin = ""; updatePinDots(); return; }
+    if (key === "back") { enteredPin = enteredPin.slice(0, -1); updatePinDots(); return; }
+    if (enteredPin.length < 4) {
+      enteredPin += key;
+      updatePinDots();
+      if (enteredPin.length === 4) {
+        if (enteredPin === getSavedPin()) {
+          lockScreen.classList.remove("active");
+          enteredPin = "";
+          updatePinDots();
+        } else {
+          lockSubText.textContent = "PIN هەڵەیە، دووبارە هەوڵ بدەوە ❌";
+          setTimeout(function() { enteredPin = ""; updatePinDots(); }, 320);
+        }
+      }
+    }
+  });
+
+  pinSettingsBtn.addEventListener("click", function() {
+    if (getSavedPin()) {
+      lockApp();
+    } else {
+      newPinInput.value = "";
+      refreshPinButton();
+      pinModal.classList.add("active");
+    }
+  });
+
+  pinSettingsBtn.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+    newPinInput.value = getSavedPin();
+    refreshPinButton();
+    pinModal.classList.add("active");
+  });
+
+  cancelPinModalBtn.addEventListener("click", function() { pinModal.classList.remove("active"); });
+  disablePinBtn.addEventListener("click", function() {
+    try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+    pinModal.classList.remove("active");
+    refreshPinButton();
+    showToast("قفڵی PIN لابرا 🔓");
+  });
+  pinForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    var val = newPinInput.value.trim();
+    if (!/^\d{4}$/.test(val)) { showToast("تەنها ٤ ژمارە بنووسە"); return; }
+    try { localStorage.setItem(PIN_KEY, val); } catch (e) {}
+    pinModal.classList.remove("active");
+    refreshPinButton();
+    showToast("قفڵی PIN چالاک کرا 🔒");
+  });
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { showToast(successMsg || "پسوولە کۆپی کرا ✅"); }).catch(function() { fallbackCopy(text, successMsg); });
+    } else { fallbackCopy(text, successMsg); }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    showToast(successMsg || "پسوولە کۆپی کرا ✅");
+  }
+
+  function loadArray(key) {
+    try { var raw = localStorage.getItem(key); var parsed = raw ? JSON.parse(raw) : []; return Array.isArray(parsed) ? parsed : []; } catch (err) { return []; }
+  }
+
+  function normalizePhone(phone) {
+    var digits = String(phone || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.indexOf("00") === 0) digits = digits.slice(2);
+    if (digits.indexOf("0") === 0 && digits.length === 11) digits = "964" + digits.slice(1);
+    return digits;
+  }
+
+  function buildWhatsAppUrl(phone, text) {
+    var cleanPhone = normalizePhone(phone);
+    var encoded = encodeURIComponent(text);
+    return cleanPhone ? "https://wa.me/" + cleanPhone + "?text=" + encoded : "https://wa.me/?text=" + encoded;
+  }
+
+  function normalizeDebtRecord(d) {
+    var orig = Number(d.originalAmount !== undefined ? d.originalAmount : d.amount) || 0;
+    var payments = Array.isArray(d.payments) ? d.payments : [];
+    var paidSum = 0;
+    for (var i = 0; i < payments.length; i++) paidSum += Number(payments[i].amount) || 0;
+    var remaining = Number(d.amount);
+    if (payments.length > 0) remaining = Math.max(0, orig - paidSum);
+    return { id: d.id, name: d.name, phone: normalizePhone(d.phone || ""), item: d.item, originalAmount: orig || remaining, amount: remaining, date: d.date, payments: payments, paidAt: d.paidAt || null };
+  }
+
+  debts = loadArray(storageKey).map(normalizeDebtRecord);
+  paidArchive = loadArray(archiveStorageKey).map(normalizeDebtRecord);
+
+  var debtForm = document.getElementById("debtForm");
+  var formPanel = document.getElementById("formPanel");
+  var backupBar = document.getElementById("backupBar");
+  var debtList = document.getElementById("debtList");
+  var searchInput = document.getElementById("searchInput");
+  var heroLabelEl = document.getElementById("heroLabel");
+  var totalAmountEl = document.getElementById("totalAmount");
+  var totalCountEl = document.getElementById("totalCount");
+  var overallProgressTextEl = document.getElementById("overallProgressText");
+  var customerSuggestions = document.getElementById("customerSuggestions");
+  var customerNameInput = document.getElementById("customerName");
+  var customerPhoneInput = document.getElementById("customerPhone");
+  var itemBoughtInput = document.getElementById("itemBought");
+
+  var exportBackupBtn = document.getElementById("exportBackupBtn");
+  var importBackupBtn = document.getElementById("importBackupBtn");
+  var importFileInput = document.getElementById("importFileInput");
+
+  var partialModal = document.getElementById("partialModal");
+  var partialModalInfo = document.getElementById("partialModalInfo");
+  var partialForm = document.getElementById("partialForm");
+  var partialAmountInput = document.getElementById("partialAmount");
+  var partialDateInput = document.getElementById("partialDate");
+  var cancelPartialBtn = document.getElementById("cancelPartialBtn");
+
+  var editDebtModal = document.getElementById("editDebtModal");
+  var editDebtForm = document.getElementById("editDebtForm");
+  var editNameInput = document.getElementById("editNameInput");
+  var editDebtPhoneInput = document.getElementById("editDebtPhoneInput");
+  var editItemInput = document.getElementById("editItemInput");
+  var editOriginalInput = document.getElementById("editOriginalInput");
+  var editDateInput = document.getElementById("editDateInput");
+  var cancelEditDebtBtn = document.getElementById("cancelEditDebtBtn");
+
+  var phoneModal = document.getElementById("phoneModal");
+  var phoneModalInfo = document.getElementById("phoneModalInfo");
+  var phoneForm = document.getElementById("phoneForm");
+  var editPhoneInput = document.getElementById("editPhoneInput");
+  var cancelPhoneBtn = document.getElementById("cancelPhoneBtn");
+
+  var invoiceModal = document.getElementById("invoiceModal");
+  var invoiceSheet = document.getElementById("invoiceSheet");
+  var closeInvoiceBtn = document.getElementById("closeInvoiceBtn");
+  var downloadInvoicePngBtn = document.getElementById("downloadInvoicePngBtn");
+  var printInvoicePdfBtn = document.getElementById("printInvoicePdfBtn");
+
+  var navItems = document.querySelectorAll(".nav-item");
+  var chipBtns = document.querySelectorAll(".chip-btn");
+
+  function setActiveNav(navName) {
+    for (var i = 0; i < navItems.length; i++) navItems[i].classList.toggle("active", navItems[i].getAttribute("data-nav") === navName);
+  }
+
+  for (var n = 0; n < navItems.length; n++) {
+    navItems[n].addEventListener("click", function() {
+      var nav = this.getAttribute("data-nav");
+      setActiveNav(nav);
+      if (nav === "active") { currentTab = "active"; renderDebts(searchInput ? searchInput.value : ""); }
+      else if (nav === "archive") { currentTab = "archive"; renderDebts(searchInput ? searchInput.value : ""); }
+      else if (nav === "add") { currentTab = "active"; renderDebts(searchInput ? searchInput.value : ""); formPanel.scrollIntoView({ behavior: "smooth" }); setTimeout(function() { customerNameInput.focus(); }, 250); }
+      else if (nav === "backup") { backupBar.scrollIntoView({ behavior: "smooth", block: "center" }); showToast("لێرە باکئەپ هەناردە یان هاوردە بکە 💾"); }
+    });
+  }
+
+  for (var c = 0; c < chipBtns.length; c++) {
+    chipBtns[c].addEventListener("click", function() {
+      currentChip = this.getAttribute("data-filter");
+      for (var k = 0; k < chipBtns.length; k++) chipBtns[k].classList.toggle("active", chipBtns[k] === this);
+      renderDebts(searchInput ? searchInput.value : "");
+    });
+  }
+
+  function escapeHTML(str) { return String(str).replace(/[&<>'"]/g, function(tag) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[tag] || tag; }); }
+  function formatNumber(num) { return (Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function normalizeName(name) { return String(name || "").trim().replace(/\s+/g, " "); }
+  function getPaidTotal(debt) { var p = Array.isArray(debt.payments) ? debt.payments : []; var s = 0; for (var i = 0; i < p.length; i++) s += Number(p[i].amount) || 0; return s; }
+
+  function mergeRecordsById(existingList, incomingList) {
+    var map = {}, out = [];
+    for (var i = 0; i < existingList.length; i++) { map[String(existingList[i].id)] = true; out.push(existingList[i]); }
+    for (var j = 0; j < incomingList.length; j++) { var inc = normalizeDebtRecord(incomingList[j]); if (inc.name && inc.item && !map[String(inc.id)]) { map[String(inc.id)] = true; out.push(inc); } }
+    return out;
+  }
+
+  exportBackupBtn.addEventListener("click", function() {
+    var blob = new Blob([JSON.stringify({ app: "yasin_phone_ismawa", version: 3, exportedAt: new Date().toISOString(), debts: debts, paidArchive: paidArchive }, null, 2)], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "yasin-backup-" + getTodayString() + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    showToast("فایلی باکئەپ داگیرا 📤");
+  });
+
+  importBackupBtn.addEventListener("click", function() { importFileInput.value = ""; importFileInput.click(); });
+  importFileInput.addEventListener("change", function(e) {
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        var parsed = JSON.parse(evt.target.result);
+        var incA = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.debts) ? parsed.debts : null);
+        var incR = parsed && Array.isArray(parsed.paidArchive) ? parsed.paidArchive : [];
+        if (!incA) { showToast("فایلی JSON گونجاو نییە ❌"); return; }
+        if (confirm("داتاکان لەگەڵ داتاکانی ئێستا یەک بخرێن (OK) یان جێگەیان بگرێتەوە (Cancel)؟")) {
+          debts = mergeRecordsById(debts, incA); paidArchive = mergeRecordsById(paidArchive, incR);
+        } else { debts = incA.map(normalizeDebtRecord); paidArchive = incR.map(normalizeDebtRecord); }
+        saveAndRender(); showToast("باکئەپ گەڕێندرایەوە ✅");
+      } catch (err) { showToast("هەڵە لە خوێندنەوەی فایل ❌"); }
+    };
+    reader.readAsText(file);
+  });
+
+  function findExistingPhoneForKey(key) {
+    for (var i = 0; i < debts.length; i++) if (normalizeName(debts[i].name).toLowerCase() === key && debts[i].phone) return debts[i].phone;
+    for (var j = 0; j < paidArchive.length; j++) if (normalizeName(paidArchive[j].name).toLowerCase() === key && paidArchive[j].phone) return paidArchive[j].phone;
+    return "";
+  }
+
+  function setPhoneForKey(key, phone) {
+    var clean = normalizePhone(phone);
+    for (var i = 0; i < debts.length; i++) if (normalizeName(debts[i].name).toLowerCase() === key) debts[i].phone = clean;
+    for (var j = 0; j < paidArchive.length; j++) if (normalizeName(paidArchive[j].name).toLowerCase() === key) paidArchive[j].phone = clean;
+  }
+
+  function moveDebtToArchive(debtId) {
+    var idx = debts.findIndex(function(item) { return Number(item.id) === Number(debtId); });
+    if (idx === -1) return;
+    var item = debts[idx]; var remaining = Number(item.amount) || 0; var payments = Array.isArray(item.payments) ? item.payments.slice() : [];
+    if (remaining > 0) payments.unshift({ id: Date.now() + Math.floor(Math.random() * 1000), amount: remaining, date: getTodayString() });
+    paidArchive.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: Number(item.originalAmount) || (remaining + getPaidTotal(item)), amount: 0, date: item.date, payments: payments, paidAt: getTodayString() });
+    debts.splice(idx, 1);
+  }
+
+  function groupDebtsByCustomer(list) {
+    var map = {}, order = [];
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i]; var cleanName = normalizeName(d.name); var key = cleanName.toLowerCase();
+      if (!map[key]) { map[key] = { key: key, name: cleanName, phone: d.phone || "", totalRemaining: 0, totalPaid: 0, totalOriginal: 0, items: [] }; order.push(key); }
+      if (!map[key].phone && d.phone) map[key].phone = d.phone;
+      var paidSum = getPaidTotal(d); var origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
+      map[key].items.push(d); map[key].totalRemaining += Number(d.amount) || 0; map[key].totalPaid += paidSum; map[key].totalOriginal += origAmt;
+    }
+    return order.map(function(k) { return map[k]; });
+  }
+
+  function updateSuggestions(allGroups) {
+    if (!customerSuggestions) return;
+    customerSuggestions.innerHTML = allGroups.map(function(g) { return '<option value="' + escapeHTML(g.name) + '"></option>'; }).join("");
+  }
+
+  function buildReceiptText(group, isArchive) {
+    var lines = ["سڵاو بەڕێز " + group.name, isArchive ? "پسوولەی واسڵکردن لە (یاسین فۆن ئیسماوا):" : "کەشفی قەرز لە (یاسین فۆن ئیسماوا):", ""];
+    for (var m = 0; m < group.items.length; m++) {
+      var it = group.items[m]; var itPaid = getPaidTotal(it);
+      lines.push((m + 1) + ". " + it.item + (isArchive ? " | واسڵ: " + formatNumber(itPaid || it.originalAmount) + " د.ع" : " | ماوە: " + formatNumber(it.amount) + " د.ع"));
+    }
+    lines.push("", "کۆی سەرەکی: " + formatNumber(group.totalOriginal) + " دینار", "کۆی دراو: " + formatNumber(group.totalPaid) + " دینار", "کۆی ماوە: " + formatNumber(isArchive ? 0 : group.totalRemaining) + " دینار", "سوپاس بۆ متمانەتان.");
+    return lines.join("\n");
+  }
+
+  function openEditDebtModal(debtId) {
+    var debt = debts.find(function(item) { return Number(item.id) === Number(debtId); }); if (!debt) return;
+    activeEditDebtId = debt.id; editNameInput.value = debt.name; editDebtPhoneInput.value = debt.phone || ""; editItemInput.value = debt.item;
+    editOriginalInput.value = Number(debt.originalAmount) || Number(debt.amount) || 0; editDateInput.value = debt.date || getTodayString();
+    editDebtModal.classList.add("active");
+  }
+  function closeEditDebtModal() { activeEditDebtId = null; editDebtModal.classList.remove("active"); }
+  cancelEditDebtBtn.addEventListener("click", closeEditDebtModal);
+  editDebtModal.addEventListener("click", function(e) { if (e.target === editDebtModal) closeEditDebtModal(); });
+  editDebtForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    var idx = debts.findIndex(function(item) { return Number(item.id) === Number(activeEditDebtId); }); if (idx === -1) return;
+    var target = debts[idx]; var newName = normalizeName(editNameInput.value); var newPhone = normalizePhone(editDebtPhoneInput.value);
+    var newItem = editItemInput.value.trim(); var newOrig = Number(editOriginalInput.value); var newDate = editDateInput.value || getTodayString();
+    if (!newName || !newItem || isNaN(newOrig) || newOrig <= 0) return;
+    target.name = newName; target.phone = newPhone; target.item = newItem; target.originalAmount = newOrig;
+    target.amount = Math.max(0, newOrig - getPaidTotal(target)); target.date = newDate;
+    if (newPhone) setPhoneForKey(newName.toLowerCase(), newPhone);
+    closeEditDebtModal(); saveAndRender(); showToast("قەرزەکە نوێ کرایەوە ✏️");
+  });
+
+  function openInvoiceModal(group, isArchive) {
+    activeInvoiceGroup = group; activeInvoiceIsArchive = isArchive;
+    var rowsHtml = group.items.map(function(d, i) {
+      var paidSum = getPaidTotal(d); var origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
+      return "<tr><td>" + (i + 1) + "</td><td>" + escapeHTML(d.item) + "</td><td>" + formatNumber(origAmt) + "</td><td>" + formatNumber(paidSum) + "</td><td>" + formatNumber(isArchive ? 0 : d.amount) + "</td></tr>";
+    }).join("");
+    invoiceSheet.innerHTML =
+      '<div class="invoice-top"><div class="invoice-logo"><img src="' + LOGO_SRC + '" alt="یاسین فۆن" onerror="this.onerror=null;this.src=\'1797642700036.jpg\';"></div><div class="invoice-shop"><h2>یاسین فۆن ئیسماوا</h2><p>پسوولەی ' + (isArchive ? 'واسڵکردن' : 'قەرز و حسابات') + ' • لق: ئیسماوا</p></div></div>' +
+      '<div class="invoice-meta"><div><strong>کڕیار:</strong> ' + escapeHTML(group.name) + '</div>' + (group.phone ? '<div><strong>مۆبایل:</strong> <span dir="ltr">+' + escapeHTML(group.phone) + '</span></div>' : '') + '<div><strong>بەروار:</strong> ' + getTodayString() + '</div></div>' +
+      '<table class="invoice-table"><thead><tr><th>#</th><th>کاڵا</th><th>سەرەکی</th><th>دراو</th><th>ماوە</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+      '<div class="invoice-summary"><div>کۆی سەرەکی: <strong>' + formatNumber(group.totalOriginal) + ' دینار</strong></div><div>کۆی دراو: <strong>' + formatNumber(group.totalPaid) + ' دینار</strong></div><div>کۆی ماوە: <strong>' + formatNumber(isArchive ? 0 : group.totalRemaining) + ' دینار</strong></div></div>' +
+      '<div class="invoice-foot">سوپاس بۆ متمانەتان • یاسین فۆن ئیسماوا</div>';
+    invoiceModal.classList.add("active");
+  }
+  closeInvoiceBtn.addEventListener("click", function() { invoiceModal.classList.remove("active"); });
+  invoiceModal.addEventListener("click", function(e) { if (e.target === invoiceModal) invoiceModal.classList.remove("active"); });
+  printInvoicePdfBtn.addEventListener("click", function() { window.print(); });
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function renderInvoiceCanvas(group, isArchive, logoImg) {
+    var items = group.items || []; var canvas = document.createElement("canvas");
+    canvas.width = 760; canvas.height = 390 + items.length * 46; var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#d97706"; ctx.lineWidth = 6; drawRoundedRect(ctx, 18, 18, canvas.width - 36, canvas.height - 36, 20); ctx.stroke();
+    if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) { ctx.save(); drawRoundedRect(ctx, canvas.width - 134, 42, 92, 92, 16); ctx.clip(); ctx.drawImage(logoImg, canvas.width - 134, 42, 92, 92); ctx.restore(); }
+    ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.fillStyle = "#090d16"; ctx.font = "bold 32px system-ui, Tahoma, sans-serif"; ctx.fillText("یاسین فۆن ئیسماوا", canvas.width - 156, 80);
+    ctx.fillStyle = "#475569"; ctx.font = "20px system-ui, Tahoma, sans-serif"; ctx.fillText("پسوولەی " + (isArchive ? "واسڵکردن" : "قەرز و حسابات") + " • لق: ئیسماوا", canvas.width - 156, 116);
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 22px system-ui, Tahoma, sans-serif"; ctx.fillText("کڕیار: " + group.name + (group.phone ? "   (+" + group.phone + ")" : ""), canvas.width - 42, 175);
+    var y = 212; ctx.fillStyle = "#f1f5f9"; ctx.fillRect(42, y, canvas.width - 84, 42);
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px system-ui, Tahoma, sans-serif";
+    ctx.fillText("کاڵا", canvas.width - 58, y + 27); ctx.fillText("سەرەکی", 420, y + 27); ctx.fillText("دراو", 285, y + 27); ctx.fillText("ماوە", 150, y + 27);
+    y += 42; ctx.font = "18px system-ui, Tahoma, sans-serif";
+    for (var i = 0; i < items.length; i++) {
+      var d = items[i]; var paidSum = getPaidTotal(d); var origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.5; ctx.strokeRect(42, y, canvas.width - 84, 44); ctx.fillStyle = "#1e293b";
+      ctx.fillText((i + 1) + ". " + String(d.item).slice(0, 26), canvas.width - 58, y + 28);
+      ctx.fillText(formatNumber(origAmt), 420, y + 28); ctx.fillText(formatNumber(paidSum), 285, y + 28); ctx.fillText(formatNumber(isArchive ? 0 : d.amount), 150, y + 28);
+      y += 44;
+    }
+    y += 22; ctx.fillStyle = "#fffbeb"; drawRoundedRect(ctx, 42, y, canvas.width - 84, 110, 12); ctx.fill(); ctx.strokeStyle = "#f59e0b"; ctx.stroke();
+    ctx.fillStyle = "#92400e"; ctx.font = "bold 20px system-ui, Tahoma, sans-serif";
+    ctx.fillText("کۆی سەرەکی: " + formatNumber(group.totalOriginal) + " دینار", canvas.width - 62, y + 36);
+    ctx.fillText("کۆی دراو: " + formatNumber(group.totalPaid) + " دینار", canvas.width - 62, y + 66);
+    ctx.fillText("کۆی ماوە: " + formatNumber(isArchive ? 0 : group.totalRemaining) + " دینار", canvas.width - 62, y + 96);
+    return canvas;
+  }
+
+  downloadInvoicePngBtn.addEventListener("click", function() {
+    if (!activeInvoiceGroup) return;
+    var group = activeInvoiceGroup, isArchive = activeInvoiceIsArchive, img = new Image();
+    img.onload = function() { savePng(renderInvoiceCanvas(group, isArchive, img), group.name); };
+    img.onerror = function() { savePng(renderInvoiceCanvas(group, isArchive, null), group.name); };
+    img.src = LOGO_SRC;
+  });
+
+  function savePng(canvas, name) {
+    var link = document.createElement("a");
+    link.download = "yasin-invoice-" + String(name || "invoice").replace(/[^\w\u0600-\u06FF-]+/g, "_") + "-" + getTodayString() + ".png";
+    link.href = canvas.toDataURL("image/png"); link.click(); showToast("وێنەی پسوولە داگیرا 🖼");
+  }
+
+  function openPartialModal(debtId) {
+    var debt = debts.find(function(item) { return Number(item.id) === Number(debtId); }); if (!debt) return;
+    activePartialDebtId = debt.id; partialModalInfo.textContent = debt.name + " — " + debt.item + " | ماوە: " + formatNumber(debt.amount) + " دینار";
+    partialAmountInput.value = ""; partialAmountInput.max = debt.amount; partialDateInput.value = getTodayString(); partialModal.classList.add("active");
+  }
+  cancelPartialBtn.addEventListener("click", function() { partialModal.classList.remove("active"); });
+  partialForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    var paidVal = Number(partialAmountInput.value), paidDate = partialDateInput.value || getTodayString();
+    var idx = debts.findIndex(function(item) { return Number(item.id) === Number(activePartialDebtId); }); if (idx === -1) return;
+    var target = debts[idx];
+    if (paidVal >= Number(target.amount)) {
+      if (confirm("بڕی دراو یەکسانە یان زیاترە. قەرزەکە بگوازرێتەوە بۆ ئەرشیف؟")) { moveDebtToArchive(target.id); showToast("قەرزەکە واسڵ کرا ✅"); }
+    } else {
+      if (!Array.isArray(target.payments)) target.payments = [];
+      target.payments.unshift({ id: Date.now(), amount: paidVal, date: paidDate });
+      target.amount = Number(target.amount) - paidVal;
+      openAlbums[normalizeName(target.name).toLowerCase()] = true;
+      showToast("بڕی " + formatNumber(paidVal) + " د.ع واسڵ کرا 💵");
+    }
+    partialModal.classList.remove("active"); saveAndRender();
+  });
+
+  function openPhoneModal(key, name, currentPhone) {
+    activePhoneKey = key; phoneModalInfo.textContent = "ئەلبوومی: " + name; editPhoneInput.value = currentPhone || ""; phoneModal.classList.add("active");
+  }
+  cancelPhoneBtn.addEventListener("click", function() { phoneModal.classList.remove("active"); });
+  phoneForm.addEventListener("submit", function(e) {
+    e.preventDefault(); if (!activePhoneKey) return;
+    setPhoneForKey(activePhoneKey, editPhoneInput.value); phoneModal.classList.remove("active"); saveAndRender(); showToast("ژمارەی واتسئەپ پاشەکەوت کرا 📞");
+  });
+
+  function renderDebts(filterText) {
+    var query = (filterText || "").toLowerCase().trim();
+    var activeGroups = groupDebtsByCustomer(debts), archiveGroups = groupDebtsByCustomer(paidArchive);
+    updateSuggestions(activeGroups);
+    var isArchive = currentTab === "archive"; setActiveNav(isArchive ? "archive" : "active"); formPanel.style.display = isArchive ? "none" : "block";
+    var sourceList = isArchive ? paidArchive : debts, sourceGroups = isArchive ? archiveGroups : activeGroups, openMap = isArchive ? openArchiveAlbums : openAlbums;
+    var heroSum = 0, totalOrigAll = 0, totalPaidAll = 0;
+    for (var i = 0; i < sourceList.length; i++) {
+      var pSum = getPaidTotal(sourceList[i]), oAmt = Number(sourceList[i].originalAmount) || (Number(sourceList[i].amount) + pSum);
+      totalOrigAll += oAmt; totalPaidAll += pSum; heroSum += isArchive ? (pSum || oAmt) : (Number(sourceList[i].amount) || 0);
+    }
+    var pct = isArchive ? 100 : (totalOrigAll > 0 ? Math.min(100, Math.round((totalPaidAll / totalOrigAll) * 100)) : 0);
+    heroLabelEl.textContent = isArchive ? "کۆی گشتی قەرزە واسڵکراوەکان" : "کۆی گشتی قەرزی ماوە لە لای کڕیاران";
+    totalAmountEl.textContent = formatNumber(heroSum) + " دینار"; totalCountEl.textContent = sourceGroups.length; overallProgressTextEl.textContent = pct + "%";
+
+    var filteredGroups = sourceGroups.filter(function(group) {
+      if (currentChip === "high" && !isArchive && group.totalRemaining < 100000) return false;
+      if (currentChip === "partial" && group.totalPaid <= 0) return false;
+      if (currentChip === "phone" && !group.phone) return false;
+      if (!query) return true;
+      if (group.name.toLowerCase().indexOf(query) !== -1 || (group.phone || "").indexOf(query) !== -1) return true;
+      return group.items.some(function(it) { return (it.item || "").toLowerCase().indexOf(query) !== -1; });
+    });
+
+    if (filteredGroups.length === 0) {
+      debtList.innerHTML = '<div class="empty-box">' + (isArchive ? 'هیچ قەرزێکی واسڵکراو لە ئەرشیفدا نییە ✅' : 'هیچ ئەلبوومێکی قەرز نەدۆزرایەوە 📭') + '</div>';
+      return;
+    }
+
+    var html = "";
+    for (var g = 0; g < filteredGroups.length; g++) {
+      var group = filteredGroups[g], isOpen = openMap[group.key] === true, groupPhone = group.phone || findExistingPhoneForKey(group.key);
+      group.phone = groupPhone;
+      var gPct = isArchive ? 100 : (group.totalOriginal > 0 ? Math.min(100, Math.round((group.totalPaid / group.totalOriginal) * 100)) : 0);
+      var albumWaUrl = buildWhatsAppUrl(groupPhone, buildReceiptText(group, isArchive));
+
+      html += '<div class="album-card' + (isArchive ? ' archive-card' : '') + (isOpen ? ' open' : '') + '" data-key="' + escapeHTML(group.key) + '">';
+      html += '<div class="album-header"><div class="album-info"><div class="customer-name">' + (isArchive ? '✅ ' : '📁 ') + escapeHTML(group.name) + (groupPhone ? '<span class="phone-chip">+' + escapeHTML(groupPhone) + '</span>' : '') + '</div>';
+      html += '<div class="album-meta">' + group.items.length + ' قەرز • دراو: ' + formatNumber(group.totalPaid) + ' د.ع</div>';
+      html += '<div class="progress-wrap"><div class="progress-labels"><span>واسڵ: ' + gPct + '%</span><span>ماوە: ' + (100 - gPct) + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + gPct + '%"></div></div></div></div>';
+      html += '<div class="album-right"><div class="debt-price">' + formatNumber(isArchive ? (group.totalPaid || group.totalOriginal) : group.totalRemaining) + ' د.ع</div><div class="toggle-icon">' + (isOpen ? '▲ داخستن' : '▼ ئەلبووم') + '</div></div></div>';
+      html += '<div class="album-body"><div class="album-actions-top">';
+      if (!isArchive) {
+        html += '<button type="button" class="btn-quick-add" data-name="' + escapeHTML(group.name) + '" data-phone="' + escapeHTML(groupPhone) + '">+ زیادکردن</button>';
+        html += '<button type="button" class="btn-phone" data-key="' + escapeHTML(group.key) + '" data-name="' + escapeHTML(group.name) + '" data-phone="' + escapeHTML(groupPhone) + '">📞 ژمارە</button>';
+        html += '<button type="button" class="btn-invoice" data-group-idx="' + g + '">🧾 پسوولە</button>';
+        html += '<button type="button" class="btn-copy" data-group-idx="' + g + '">📋 کۆپی</button>';
+        html += '<a href="' + albumWaUrl + '" target="_blank" rel="noopener" class="btn-whatsapp">📲 واتسئەپ</a>';
+        html += '<button type="button" class="btn-paid btn-pay-all" data-key="' + escapeHTML(group.key) + '" data-name="' + escapeHTML(group.name) + '">✓ واسڵی هەموو</button>';
+      } else {
+        html += '<button type="button" class="btn-invoice" data-group-idx="' + g + '">🧾 پسوولە</button><button type="button" class="btn-copy" data-group-idx="' + g + '">📋 کۆپی</button>';
+        html += '<button type="button" class="btn-restore btn-restore-all" data-key="' + escapeHTML(group.key) + '" data-name="' + escapeHTML(group.name) + '">↩ گەڕاندنەوە</button>';
+        html += '<button type="button" class="btn-paid btn-delete-archive-all" data-key="' + escapeHTML(group.key) + '" data-name="' + escapeHTML(group.name) + '">🗑 سڕینەوە</button>';
+      }
+      html += '</div>';
+
+      for (var j = 0; j < group.items.length; j++) {
+        var d = group.items[j], paidSum = getPaidTotal(d), origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
+        var itemPct = isArchive ? 100 : (origAmt > 0 ? Math.min(100, Math.round((paidSum / origAmt) * 100)) : 0);
+        var waUrl = buildWhatsAppUrl(d.phone || groupPhone, "سڵاو " + d.name + "\nکاڵا: " + d.item + "\nماوە: " + formatNumber(isArchive ? 0 : d.amount) + " د.ع");
+
+        html += '<div class="album-item"><div class="album-item-top"><div class="album-item-title">📦 ' + escapeHTML(d.item) + '</div><div class="album-item-price-box"><div class="album-item-price">' + (isArchive ? 'واسڵ: ' + formatNumber(paidSum || origAmt) : 'ماوە: ' + formatNumber(d.amount)) + ' د.ع</div><div class="album-item-sub">سەرەکی: ' + formatNumber(origAmt) + ' د.ع (' + itemPct + '% دراو)</div></div></div>';
+        html += '<div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:' + itemPct + '%"></div></div>';
+        if (Array.isArray(d.payments) && d.payments.length > 0) {
+          html += '<div class="payments-log"><div class="payments-log-title">💵 دراوەکان (' + formatNumber(paidSum) + ' د.ع)</div>' + d.payments.map(function(pl) { return '<div class="payment-row"><span>+' + formatNumber(pl.amount) + ' د.ع</span><span>📅 ' + escapeHTML(pl.date || '') + '</span></div>'; }).join("") + '</div>';
+        }
+        html += '<div class="album-item-footer"><span class="debt-date">📅 ' + escapeHTML(d.date) + (isArchive && d.paidAt ? ' | ✅ ' + escapeHTML(d.paidAt) : '') + '</span><div class="action-btns">';
+        if (!isArchive) {
+          html += '<button type="button" class="btn-edit" data-id="' + d.id + '">✏️ دەستکاری</button><button type="button" class="btn-partial" data-id="' + d.id + '">💵 بەشێک</button>';
+          html += '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn-whatsapp">واتسئەپ</a>';
+          html += '<button type="button" class="btn-paid btn-pay-one" data-id="' + d.id + '">✓ واسڵکرا</button>';
+          html += '<button type="button" class="btn-delete-active btn-delete-one" data-id="' + d.id + '">🗑 سڕینەوە</button>';
+        } else {
+          html += '<button type="button" class="btn-restore btn-restore-one" data-id="' + d.id + '">↩ گەڕاندنەوە</button><button type="button" class="btn-paid btn-delete-archive-one" data-id="' + d.id + '">🗑 سڕینەوە</button>';
+        }
+        html += '</div></div></div>';
+      }
+      html += '</div></div>';
+    }
+    debtList.innerHTML = html;
+
+    debtList.querySelectorAll(".album-header").forEach(function(h) { h.addEventListener("click", function() { var k = this.parentElement.getAttribute("data-key"); openMap[k] = !openMap[k]; renderDebts(searchInput.value); }); });
+    debtList.querySelectorAll(".btn-invoice").forEach(function(b) { b.addEventListener("click", function() { var grp = filteredGroups[Number(this.getAttribute("data-group-idx"))]; if (grp) openInvoiceModal(grp, isArchive); }); });
+    debtList.querySelectorAll(".btn-copy").forEach(function(b) { b.addEventListener("click", function() { var grp = filteredGroups[Number(this.getAttribute("data-group-idx"))]; if (grp) copyText(buildReceiptText(grp, isArchive), "پسوولە کۆپی کرا 📋"); }); });
+    debtList.querySelectorAll(".btn-edit").forEach(function(b) { b.addEventListener("click", function() { openEditDebtModal(Number(this.getAttribute("data-id"))); }); });
+    debtList.querySelectorAll(".btn-quick-add").forEach(function(b) { b.addEventListener("click", function() { customerNameInput.value = this.getAttribute("data-name"); customerPhoneInput.value = this.getAttribute("data-phone") || ""; formPanel.scrollIntoView({ behavior: "smooth" }); }); });
+    debtList.querySelectorAll(".btn-phone").forEach(function(b) { b.addEventListener("click", function() { openPhoneModal(this.getAttribute("data-key"), this.getAttribute("data-name"), this.getAttribute("data-phone") || ""); }); });
+    debtList.querySelectorAll(".btn-partial").forEach(function(b) { b.addEventListener("click", function() { openPartialModal(Number(this.getAttribute("data-id"))); }); });
+    debtList.querySelectorAll(".btn-pay-one").forEach(function(b) { b.addEventListener("click", function() { if (confirm("قەرزەکە واسڵ کراوە و بچێتە ئەرشیف؟")) { moveDebtToArchive(Number(this.getAttribute("data-id"))); saveAndRender(); showToast("چووە ئەرشیف ✅"); } }); });
+    debtList.querySelectorAll(".btn-delete-one").forEach(function(b) {
+      b.addEventListener("click", function() {
+        var id = Number(this.getAttribute("data-id")), idx = debts.findIndex(function(it) { return Number(it.id) === id; }); if (idx === -1) return;
+        var removed = debts.splice(idx, 1)[0]; saveAndRender();
+        showToast("قەرزەکە سڕایەوە 🗑", { source: "active", record: removed });
+      });
+    });
+    debtList.querySelectorAll(".btn-pay-all").forEach(function(b) {
+      b.addEventListener("click", function() {
+        var key = this.getAttribute("data-key");
+        if (confirm("هەموو قەرزەکانی (" + this.getAttribute("data-name") + ") واسڵ کراون؟")) {
+          debts.filter(function(it) { return normalizeName(it.name).toLowerCase() === key; }).forEach(function(it) { moveDebtToArchive(it.id); });
+          delete openAlbums[key]; openArchiveAlbums[key] = true; saveAndRender(); showToast("هەموو ئەلبوومەکە واسڵ کرا ✅");
+        }
+      });
+    });
+    debtList.querySelectorAll(".btn-restore-one").forEach(function(b) {
+      b.addEventListener("click", function() {
+        var id = Number(this.getAttribute("data-id")), idx = paidArchive.findIndex(function(it) { return Number(it.id) === id; }); if (idx === -1) return;
+        var item = paidArchive.splice(idx, 1)[0], origAmt = Number(item.originalAmount) || getPaidTotal(item) || 0;
+        debts.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: origAmt, amount: origAmt, date: item.date, payments: [], paidAt: null });
+        openAlbums[normalizeName(item.name).toLowerCase()] = true; saveAndRender(); showToast("گەڕێندرایەوە ↩");
+      });
+    });
+    debtList.querySelectorAll(".btn-restore-all").forEach(function(b) {
+      b.addEventListener("click", function() {
+        var key = this.getAttribute("data-key");
+        if (confirm("هەموو ئەلبوومی (" + this.getAttribute("data-name") + ") بگەڕێتەوە؟")) {
+          var keep = [];
+          paidArchive.forEach(function(item) {
+            if (normalizeName(item.name).toLowerCase() === key) {
+              var origAmt = Number(item.originalAmount) || getPaidTotal(item) || 0;
+              debts.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: origAmt, amount: origAmt, date: item.date, payments: [], paidAt: null });
+            } else keep.push(item);
+          });
+          paidArchive = keep; delete openArchiveAlbums[key]; openAlbums[key] = true; saveAndRender(); showToast("ئەلبوومەکە گەڕێندرایەوە ↩");
+        }
+      });
+    });
+    debtList.querySelectorAll(".btn-delete-archive-one").forEach(function(b) {
+      b.addEventListener("click", function() {
+        var id = Number(this.getAttribute("data-id")), idx = paidArchive.findIndex(function(it) { return Number(it.id) === id; }); if (idx === -1) return;
+        var removed = paidArchive.splice(idx, 1)[0]; saveAndRender();
+        showToast("لە ئەرشیف سڕایەوە 🗑", { source: "archive", record: removed });
+      });
+    });
+    debtList.querySelectorAll(".btn-delete-archive-all").forEach(function(b) {
+      b.addEventListener("click", function() {
+        var key = this.getAttribute("data-key");
+        if (confirm("ئەلبوومی واسڵکراوی (" + this.getAttribute("data-name") + ") بسڕدرێتەوە؟")) {
+          paidArchive = paidArchive.filter(function(it) { return normalizeName(it.name).toLowerCase() !== key; });
+          delete openArchiveAlbums[key]; saveAndRender(); showToast("ئەرشیف سڕایەوە 🗑");
+        }
+      });
+    });
+  }
+
+  function saveAndRender() {
+    try { localStorage.setItem(storageKey, JSON.stringify(debts)); localStorage.setItem(archiveStorageKey, JSON.stringify(paidArchive)); } catch (err) {}
+    renderDebts(searchInput ? searchInput.value : "");
+  }
+
+  customerNameInput.addEventListener("change", function() {
+    var key = normalizeName(this.value).toLowerCase();
+    if (key && !customerPhoneInput.value.trim()) { var f = findExistingPhoneForKey(key); if (f) customerPhoneInput.value = f; }
+  });
+
+  debtForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    var nameVal = normalizeName(customerNameInput.value), keyVal = nameVal.toLowerCase();
+    var phoneVal = normalizePhone(customerPhoneInput.value) || findExistingPhoneForKey(keyVal);
+    var itemVal = itemBoughtInput.value.trim(), amountVal = Number(document.getElementById("debtAmount").value), dateVal = document.getElementById("debtDate").value;
+    if (!nameVal || !itemVal || isNaN(amountVal) || amountVal <= 0) return;
+    if (phoneVal) setPhoneForKey(keyVal, phoneVal);
+    debts.unshift({ id: Date.now(), name: nameVal, phone: phoneVal, item: itemVal, originalAmount: amountVal, amount: amountVal, date: dateVal, payments: [], paidAt: null });
+    currentTab = "active"; openAlbums[keyVal] = true; saveAndRender();
+    customerNameInput.value = ""; customerPhoneInput.value = ""; itemBoughtInput.value = ""; document.getElementById("debtAmount").value = "";
+    showToast("قەرزەکە زیاد کرا ✨");
+  });
+
+  searchInput.addEventListener("input", function(e) { renderDebts(e.target.value); });
+  renderDebts();
+})();
+</script>
+</body>
+</html>
