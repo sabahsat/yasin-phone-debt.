@@ -121,10 +121,18 @@ header {
 
 .brand-text p { font-size: 0.72rem; color: var(--text-muted); }
 
-.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 215px;
+  flex-shrink: 0;
+}
 
 .btn-security,
-.btn-privacy {
+.btn-refresh {
   background: rgba(251, 191, 36, 0.12);
   color: var(--gold-light);
   border: 1px solid rgba(251, 191, 36, 0.3);
@@ -134,12 +142,20 @@ header {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  transition: transform 0.18s ease, background 0.18s ease;
 }
 
-.btn-privacy.active {
-  background: rgba(56, 189, 248, 0.18);
+.btn-refresh {
+  background: rgba(56, 189, 248, 0.12);
   color: #bae6fd;
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.btn-refresh.spinning { animation: spinRefresh 0.55s linear; }
+
+@keyframes spinRefresh {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
 
 .badge-live {
@@ -218,14 +234,46 @@ header {
 
 .hero-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
 
+.hero-amount-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
 .hero-amount {
   font-size: 2.05rem;
   font-weight: 700;
   background: linear-gradient(90deg, #ffffff 10%, var(--gold-light) 95%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-top: 4px;
-  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.btn-privacy {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--gold-light);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-privacy:active { transform: scale(0.95); }
+
+.btn-privacy.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.48);
 }
 
 .hero-stats { display: flex; gap: 8px; border-top: 1px solid var(--card-border); padding-top: 14px; flex-wrap: wrap; }
@@ -337,31 +385,13 @@ header {
 
 .debt-list { display: flex; flex-direction: column; gap: 12px; }
 .album-card { background: var(--card-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
-.album-card.overdue-card {
-  border-color: rgba(239, 68, 68, 0.48);
-  box-shadow: 0 14px 32px -14px rgba(239, 68, 68, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
+.album-card.overdue-card { border-color: rgba(239, 68, 68, 0.48); box-shadow: 0 14px 32px -14px rgba(239, 68, 68, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
 .album-header { padding: 16px 17px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; }
 .album-info { display: flex; flex-direction: column; gap: 5px; flex: 1; }
 .customer-name { font-size: 0.98rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .phone-chip { font-size: 0.71rem; color: #bae6fd; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); padding: 1px 8px; border-radius: 999px; direction: ltr; unicode-bidi: isolate; }
-.overdue-chip {
-  font-size: 0.7rem;
-  color: #fecaca;
-  background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(239, 68, 68, 0.45);
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-weight: 700;
-}
-.due-chip {
-  font-size: 0.7rem;
-  color: #fde68a;
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid rgba(245, 158, 11, 0.32);
-  padding: 1px 8px;
-  border-radius: 999px;
-}
+.overdue-chip { font-size: 0.7rem; color: #fecaca; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); padding: 1px 8px; border-radius: 999px; font-weight: 700; }
+.due-chip { font-size: 0.7rem; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.32); padding: 1px 8px; border-radius: 999px; }
 .album-meta { font-size: 0.75rem; color: var(--text-muted); }
 .progress-wrap { margin-top: 4px; width: 100%; max-width: 245px; }
 .progress-labels { display: flex; justify-content: space-between; font-size: 0.69rem; color: #cbd5e1; margin-bottom: 4px; }
@@ -369,11 +399,7 @@ header {
 .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); border-radius: 999px; }
 .album-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .debt-price { font-size: 0.92rem; font-weight: 700; color: var(--gold-light); background: rgba(245, 158, 11, 0.12); padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(245, 158, 11, 0.28); white-space: nowrap; }
-.album-card.overdue-card .debt-price {
-  color: #fecaca;
-  background: rgba(239, 68, 68, 0.16);
-  border-color: rgba(239, 68, 68, 0.42);
-}
+.album-card.overdue-card .debt-price { color: #fecaca; background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.42); }
 .archive-card .debt-price { color: #6ee7b7; background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.3); }
 .toggle-icon { font-size: 0.73rem; color: #93c5fd; font-weight: 700; }
 .album-body { display: none; padding: 0 15px 15px 15px; border-top: 1px solid var(--card-border); background: rgba(7, 11, 20, 0.52); }
@@ -503,35 +529,10 @@ header {
 .invoice-summary strong { color: #92400e; }
 .invoice-foot { margin-top: 10px; text-align: center; font-size: 0.74rem; color: #64748b; }
 
-#printAllSheet {
-  display: none;
-  background: #ffffff;
-  color: #0f172a;
-  padding: 18px;
-  direction: rtl;
-}
-
-.print-album-box {
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 12px;
-  page-break-inside: avoid;
-}
-
-.print-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.78rem;
-  margin-top: 6px;
-}
-
-.print-table th, .print-table td {
-  border: 1px solid #cbd5e1;
-  padding: 5px 7px;
-  text-align: right;
-}
-
+#printAllSheet { display: none; background: #ffffff; color: #0f172a; padding: 18px; direction: rtl; }
+.print-album-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; page-break-inside: avoid; }
+.print-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 6px; }
+.print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: right; }
 .print-table th { background: #f1f5f9; }
 
 @media print {
@@ -589,9 +590,9 @@ header {
     </div>
   </div>
   <div class="header-actions">
-    <button type="button" class="btn-privacy" id="privacyBtn" title="شاردنەوەی بڕە پارەکان">👁</button>
-    <button type="button" class="btn-security" id="pinSettingsBtn">🔑 PIN</button>
+    <button type="button" class="btn-security" id="pinSettingsBtn" title="کلیک: گۆڕین/دانانی PIN • ڕاست-کلیک: قفڵکردن">🔑 PIN</button>
     <span class="badge-live">● ئۆفلاین</span>
+    <button type="button" class="btn-refresh" id="refreshBtn" title="کلیک: نوێکردنەوەی داتا • ڕاست-کلیک: ڕیڵۆدی لاپەڕە">🔄</button>
   </div>
 </header>
 
@@ -611,7 +612,10 @@ header {
 
   <div class="hero-card">
     <div class="hero-label" id="heroLabel">کۆی گشتی قەرزی ماوە لە لای کڕیاران</div>
-    <div class="hero-amount" id="totalAmount">0 دینار</div>
+    <div class="hero-amount-row">
+      <div class="hero-amount" id="totalAmount">0 دینار</div>
+      <button type="button" class="btn-privacy" id="privacyBtn" title="شاردنەوەی بڕە پارەکان">👁</button>
+    </div>
     <div class="hero-stats">
       <div class="stat-pill"><span>📁 ژمارەی ئەلبووم:</span><strong id="totalCount">0</strong></div>
       <div class="stat-pill"><span>📊 ڕێژەی واسڵ:</span><strong id="overallProgressText">0%</strong></div>
@@ -694,9 +698,13 @@ header {
 
 <div class="modal-backdrop" id="pinModal" aria-hidden="true">
   <div class="modal-card">
-    <div class="modal-title">🔑 ڕێکخستنی قفڵی PIN</div>
-    <div class="modal-sub">٤ ژمارە دابنێ و دووبارەی بکەرەوە بۆ دڵنیابوونەوە.</div>
+    <div class="modal-title" id="pinModalTitle">🔑 ڕێکخستنی قفڵی PIN</div>
+    <div class="modal-sub" id="pinModalSub">٤ ژمارە دابنێ و دووبارەی بکەرەوە بۆ دڵنیابوونەوە.</div>
     <form id="pinForm">
+      <div class="form-group" id="currentPinGroup" style="display:none;">
+        <label for="currentPinInput">PIN کۆدی ئێستا (٤ ژمارە)</label>
+        <input type="password" id="currentPinInput" class="form-control" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="PIN کۆن بنووسە">
+      </div>
       <div class="form-group">
         <label for="newPinInput">PIN کۆدی نوێ (٤ ژمارە)</label>
         <input type="password" id="newPinInput" class="form-control" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="نموونە: 1234" required>
@@ -793,7 +801,8 @@ header {
     var manifestData = {
       name: "یاسین فۆن ئیسماوا",
       short_name: "یاسین فۆن",
-      start_url: ".",
+      start_url: "./",
+      scope: "./",
       display: "standalone",
       orientation: "portrait",
       background_color: "#070a12",
@@ -805,6 +814,12 @@ header {
     link.href = URL.createObjectURL(blob);
     document.head.appendChild(link);
   } catch (e) {}
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
 })();
 
 (function() {
@@ -895,6 +910,31 @@ header {
     showToast(privacyMode ? "دۆخی تایبەتی چالاک کرا 🙈" : "بڕە پارەکان پیشان دران 👁");
   });
 
+  var refreshBtn = document.getElementById("refreshBtn");
+  function refreshAppData(fullReload) {
+    if (refreshBtn) {
+      refreshBtn.classList.remove("spinning");
+      void refreshBtn.offsetWidth;
+      refreshBtn.classList.add("spinning");
+    }
+    if (fullReload) {
+      window.location.reload();
+      return;
+    }
+    debts = loadArray(storageKey).map(normalizeDebtRecord);
+    paidArchive = loadArray(archiveStorageKey).map(normalizeDebtRecord);
+    var todayEl = document.getElementById("debtDate");
+    if (todayEl && !todayEl.value) todayEl.value = getTodayString();
+    checkBackupReminder();
+    renderDebts(searchInput ? searchInput.value : "");
+    showToast("داتاکان نوێ کرانەوە 🔄");
+  }
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", function() { refreshAppData(false); });
+    refreshBtn.addEventListener("contextmenu", function(e) { e.preventDefault(); refreshAppData(true); });
+  }
+
   function formatMoney(num) {
     if (privacyMode) return "•••••";
     return (Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -936,6 +976,10 @@ header {
   var pinDots = document.querySelectorAll("#pinDots .pin-dot");
   var pinSettingsBtn = document.getElementById("pinSettingsBtn");
   var pinModal = document.getElementById("pinModal");
+  var pinModalTitle = document.getElementById("pinModalTitle");
+  var pinModalSub = document.getElementById("pinModalSub");
+  var currentPinGroup = document.getElementById("currentPinGroup");
+  var currentPinInput = document.getElementById("currentPinInput");
   var pinForm = document.getElementById("pinForm");
   var newPinInput = document.getElementById("newPinInput");
   var confirmPinInput = document.getElementById("confirmPinInput");
@@ -951,7 +995,7 @@ header {
 
   function refreshPinButton() {
     var hasPin = !!getSavedPin();
-    pinSettingsBtn.textContent = hasPin ? "🔒 قفڵ" : "🔑 PIN";
+    pinSettingsBtn.textContent = hasPin ? "🔄 PIN" : "🔑 PIN";
     disablePinBtn.style.display = hasPin ? "inline-block" : "none";
   }
 
@@ -961,6 +1005,27 @@ header {
     updatePinDots();
     lockSubText.textContent = "پین کۆدی ٤ ژمارەیی بنووسە بۆ کردنەوە";
     lockScreen.classList.add("active");
+  }
+
+  function openPinModal() {
+    var savedPin = getSavedPin();
+    currentPinInput.value = "";
+    newPinInput.value = "";
+    confirmPinInput.value = "";
+    refreshPinButton();
+
+    if (savedPin) {
+      pinModalTitle.textContent = "🔄 گۆڕینی قفڵی PIN";
+      pinModalSub.textContent = "سەرەتا PIN کۆن بنووسە، پاشان PIN نوێ دوو جار بنووسە.";
+      currentPinGroup.style.display = "block";
+      currentPinInput.required = true;
+    } else {
+      pinModalTitle.textContent = "🔑 ڕێکخستنی قفڵی PIN";
+      pinModalSub.textContent = "٤ ژمارە دابنێ و دووبارەی بکەرەوە بۆ دڵنیابوونەوە.";
+      currentPinGroup.style.display = "none";
+      currentPinInput.required = false;
+    }
+    pinModal.classList.add("active");
   }
 
   if (getSavedPin()) lockApp();
@@ -987,20 +1052,21 @@ header {
     }
   });
 
-  pinSettingsBtn.addEventListener("click", function() {
-    if (getSavedPin()) { lockApp(); }
-    else { newPinInput.value = ""; confirmPinInput.value = ""; refreshPinButton(); pinModal.classList.add("active"); }
-  });
-
-  pinSettingsBtn.addEventListener("contextmenu", function(e) {
-    e.preventDefault();
-    newPinInput.value = ""; confirmPinInput.value = "";
-    refreshPinButton();
-    pinModal.classList.add("active");
-  });
-
+  pinSettingsBtn.addEventListener("click", function() { openPinModal(); });
+  pinSettingsBtn.addEventListener("contextmenu", function(e) { e.preventDefault(); if (getSavedPin()) lockApp(); });
   cancelPinModalBtn.addEventListener("click", function() { pinModal.classList.remove("active"); });
+  pinModal.addEventListener("click", function(e) { if (e.target === pinModal) pinModal.classList.remove("active"); });
+
   disablePinBtn.addEventListener("click", function() {
+    var savedPin = getSavedPin();
+    if (savedPin) {
+      var enteredCurrent = currentPinInput.value.trim();
+      if (enteredCurrent !== savedPin) {
+        showToast("بۆ لابردنی PIN، سەرەتا PIN کۆن بنووسە ❌");
+        currentPinInput.focus();
+        return;
+      }
+    }
     try { localStorage.removeItem(PIN_KEY); } catch (e) {}
     pinModal.classList.remove("active");
     refreshPinButton();
@@ -1009,14 +1075,26 @@ header {
 
   pinForm.addEventListener("submit", function(e) {
     e.preventDefault();
+    var savedPin = getSavedPin();
+    var currentVal = currentPinInput.value.trim();
     var val = newPinInput.value.trim();
     var conf = confirmPinInput.value.trim();
+
+    if (savedPin && currentVal !== savedPin) {
+      showToast("PIN کۆن هەڵەیە ❌");
+      currentPinInput.focus();
+      return;
+    }
     if (!/^\d{4}$/.test(val)) { showToast("تەنها ٤ ژمارە بنووسە"); return; }
     if (val !== conf) { showToast("PIN و دووبارەکردنەوەکەی یەک نین ❌"); return; }
+    if (savedPin && val === savedPin) {
+      showToast("PIN نوێ دەبێت جیاواز بێت لە PIN کۆن ⚠️");
+      return;
+    }
     try { localStorage.setItem(PIN_KEY, val); } catch (e) {}
     pinModal.classList.remove("active");
     refreshPinButton();
-    showToast("قفڵی PIN چالاک کرا 🔒");
+    showToast(savedPin ? "PIN بە سەرکەوتوویی گۆڕدرا 🔄" : "قفڵی PIN چالاک کرا 🔒");
   });
 
   function copyText(text, successMsg) {
@@ -1043,6 +1121,7 @@ header {
     if (!digits) return "";
     if (digits.indexOf("00") === 0) digits = digits.slice(2);
     if (digits.indexOf("0") === 0 && digits.length === 11) digits = "964" + digits.slice(1);
+    if (digits.length === 10 && digits.indexOf("7") === 0) digits = "964" + digits;
     return digits;
   }
 
@@ -1064,8 +1143,8 @@ header {
       name: d.name,
       phone: normalizePhone(d.phone || ""),
       item: d.item,
-      originalAmount: orig || remaining,
-      amount: remaining,
+      originalAmount: Math.max(0, orig || remaining),
+      amount: Math.max(0, remaining),
       date: d.date,
       dueDate: d.dueDate || "",
       payments: payments,
@@ -1358,14 +1437,16 @@ header {
     canvas.width = 760; canvas.height = 390 + items.length * 46; var ctx = canvas.getContext("2d");
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = "#d97706"; ctx.lineWidth = 6; drawRoundedRect(ctx, 18, 18, canvas.width - 36, canvas.height - 36, 20); ctx.stroke();
-    if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) { ctx.save(); drawRoundedRect(ctx, canvas.width - 134, 42, 92, 92, 16); ctx.clip(); ctx.drawImage(logoImg, canvas.width - 134, 42, 92, 92); ctx.restore(); }
-    ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.fillStyle = "#090d16"; ctx.font = "bold 32px system-ui, Tahoma, sans-serif"; ctx.fillText("یاسین فۆن ئیسماوا", canvas.width - 156, 80);
-    ctx.fillStyle = "#475569"; ctx.font = "20px system-ui, Tahoma, sans-serif"; ctx.fillText("پسوولەی " + (isArchive ? "واسڵکردن" : "قەرز و حسابات") + " • لق: ئیسماوا", canvas.width - 156, 116);
-    ctx.fillStyle = "#0f172a"; ctx.font = "bold 22px system-ui, Tahoma, sans-serif"; ctx.fillText("کڕیار: " + group.name + (group.phone ? "   (+" + group.phone + ")" : ""), canvas.width - 42, 175);
+    if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+      try { ctx.save(); drawRoundedRect(ctx, canvas.width - 134, 42, 92, 92, 16); ctx.clip(); ctx.drawImage(logoImg, canvas.width - 134, 42, 92, 92); ctx.restore(); } catch (e) {}
+    }
+    ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.fillStyle = "#090d16"; ctx.font = "bold 32px 'Noto Naskh Arabic', system-ui, Tahoma, sans-serif"; ctx.fillText("یاسین فۆن ئیسماوا", canvas.width - 156, 80);
+    ctx.fillStyle = "#475569"; ctx.font = "20px 'Noto Naskh Arabic', system-ui, Tahoma, sans-serif"; ctx.fillText("پسوولەی " + (isArchive ? "واسڵکردن" : "قەرز و حسابات") + " • لق: ئیسماوا", canvas.width - 156, 116);
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 22px 'Noto Naskh Arabic', system-ui, Tahoma, sans-serif"; ctx.fillText("کڕیار: " + group.name + (group.phone ? "   (+" + group.phone + ")" : ""), canvas.width - 42, 175);
     var y = 212; ctx.fillStyle = "#f1f5f9"; ctx.fillRect(42, y, canvas.width - 84, 42);
-    ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px system-ui, Tahoma, sans-serif";
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px 'Noto Naskh Arabic', system-ui, Tahoma, sans-serif";
     ctx.fillText("کاڵا", canvas.width - 58, y + 27); ctx.fillText("سەرەکی", 420, y + 27); ctx.fillText("دراو", 285, y + 27); ctx.fillText("ماوە", 150, y + 27);
-    y += 42; ctx.font = "18px system-ui, Tahoma, sans-serif";
+    y += 42; ctx.font = "18px 'Noto Naskh Arabic', system-ui, Tahoma, sans-serif";
     for (var i = 0; i < items.length; i++) {
       var d = items[i]; var paidSum = getPaidTotal(d); var origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
       ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.5; ctx.strokeRect(42, y, canvas.width - 84, 44); ctx.fillStyle = "#1e293b";
@@ -1374,26 +1455,84 @@ header {
       y += 44;
     }
     y += 22; ctx.fillStyle = "#fffbeb"; drawRoundedRect(ctx, 42, y, canvas.width - 84, 110, 12); ctx.fill(); ctx.strokeStyle = "#f59e0b"; ctx.stroke();
-    ctx.fillStyle = "#92400e"; ctx.font = "bold 20px system-ui, Tahoma, sans-serif";
+    ctx.fillStyle = "#92400e"; ctx.font = "bold 20px 'Noto Naskh Arabic', system-ui, Tahoma, sans-serif";
     ctx.fillText("کۆی سەرەکی: " + formatNumber(group.totalOriginal) + " دینار", canvas.width - 62, y + 36);
     ctx.fillText("کۆی دراو: " + formatNumber(group.totalPaid) + " دینار", canvas.width - 62, y + 66);
     ctx.fillText("کۆی ماوە: " + formatNumber(isArchive ? 0 : group.totalRemaining) + " دینار", canvas.width - 62, y + 96);
     return canvas;
   }
 
-  downloadInvoicePngBtn.addEventListener("click", function() {
-    if (!activeInvoiceGroup) return;
-    var group = activeInvoiceGroup, isArchive = activeInvoiceIsArchive, img = new Image();
-    img.onload = function() { savePng(renderInvoiceCanvas(group, isArchive, img), group.name); };
-    img.onerror = function() { savePng(renderInvoiceCanvas(group, isArchive, null), group.name); };
-    img.src = LOGO_SRC;
-  });
+  function downloadBlobFallback(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    showToast("وێنەی پسوولە داگیرا 🖼");
+  }
 
   function savePng(canvas, name) {
-    var link = document.createElement("a");
-    link.download = "yasin-invoice-" + String(name || "invoice").replace(/[^\w\u0600-\u06FF-]+/g, "_") + "-" + getTodayString() + ".png";
-    link.href = canvas.toDataURL("image/png"); link.click(); showToast("وێنەی پسوولە داگیرا 🖼");
+    var fileName = "yasin-invoice-" + String(name || "invoice").replace(/[^\w\u0600-\u06FF-]+/g, "_") + "-" + getTodayString() + ".png";
+    try {
+      if (!canvas.toBlob) {
+        var link = document.createElement("a");
+        link.download = fileName;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("وێنەی پسوولە داگیرا 🖼");
+        return;
+      }
+      canvas.toBlob(function(blob) {
+        if (!blob) { showToast("هەڵە لە دروستکردنی وێنە ❌"); return; }
+        var file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          navigator.share({ files: [file], title: "پسوولەی یاسین فۆن ئیسماوا" })
+            .then(function() { showToast("پسوولە هاوبەش کرا ✅"); })
+            .catch(function() { downloadBlobFallback(blob, fileName); });
+        } else {
+          downloadBlobFallback(blob, fileName);
+        }
+      }, "image/png");
+    } catch (e) {
+      showToast("کێشەی CORS لە وێنەدا؛ بەبێ لۆگۆ هەوڵ دەدرێت ⚠️");
+      try {
+        var cleanCanvas = renderInvoiceCanvas(activeInvoiceGroup, activeInvoiceIsArchive, null);
+        var a = document.createElement("a");
+        a.download = fileName;
+        a.href = cleanCanvas.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (err) {
+        showToast("نەتوانرا PNG دروست بکرێت؛ چاپ بەکاربهێنە ❌");
+      }
+    }
   }
+
+  downloadInvoicePngBtn.addEventListener("click", function() {
+    if (!activeInvoiceGroup) return;
+    var group = activeInvoiceGroup, isArchive = activeInvoiceIsArchive;
+    var runDraw = function(logoImg) {
+      savePng(renderInvoiceCanvas(group, isArchive, logoImg), group.name);
+    };
+    var loadLogo = function() {
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function() { runDraw(img); };
+      img.onerror = function() { runDraw(null); };
+      img.src = LOGO_SRC;
+    };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(loadLogo);
+    } else {
+      loadLogo();
+    }
+  });
 
   function openPartialModal(debtId) {
     var debt = debts.find(function(item) { return Number(item.id) === Number(debtId); }); if (!debt) return;
@@ -1411,7 +1550,7 @@ header {
     } else {
       if (!Array.isArray(target.payments)) target.payments = [];
       target.payments.unshift({ id: Date.now(), amount: paidVal, date: paidDate });
-      target.amount = Number(target.amount) - paidVal;
+      target.amount = Math.max(0, Number(target.amount) - paidVal);
       openAlbums[normalizeName(target.name).toLowerCase()] = true;
       showToast("بڕی " + formatNumber(paidVal) + " د.ع واسڵ کرا 💵");
     }
@@ -1582,7 +1721,12 @@ header {
   }
 
   function saveAndRender() {
-    try { localStorage.setItem(storageKey, JSON.stringify(debts)); localStorage.setItem(archiveStorageKey, JSON.stringify(paidArchive)); } catch (err) {}
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(debts));
+      localStorage.setItem(archiveStorageKey, JSON.stringify(paidArchive));
+    } catch (err) {
+      showToast("پاشەکەوت نەکرا: بیرگەی وێبگەڕ پڕە ⚠️");
+    }
     checkBackupReminder();
     renderDebts(searchInput ? searchInput.value : "");
   }
