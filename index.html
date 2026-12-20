@@ -2,11 +2,12 @@
 <html lang="ku" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="یاسین فۆن">
+<meta name="mobile-web-app-capable" content="yes">
 <title>یاسین فۆن ئیسماوا - سیستەمی قەرز</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +30,7 @@
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --ring: 0 0 0 3px rgba(245, 158, 11, 0.22);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * {
@@ -39,25 +41,48 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
   background-color: var(--bg-dark);
+  overscroll-behavior-y: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+body {
   background-image:
     radial-gradient(ellipse 70% 45% at 85% -5%, rgba(99, 102, 241, 0.22) 0%, transparent 65%),
     radial-gradient(ellipse 55% 40% at 10% 12%, rgba(245, 158, 11, 0.16) 0%, transparent 60%),
     radial-gradient(ellipse 60% 50% at 50% 105%, rgba(16, 185, 129, 0.09) 0%, transparent 65%);
   color: var(--text-main);
-  min-height: 100vh;
-  padding-bottom: 98px;
+  min-height: 100dvh;
+  padding-bottom: calc(98px + var(--safe-bottom));
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.005em;
+}
+
+[class*="webinto"],
+[id*="webinto"],
+[class*="watermark"],
+.powered-by,
+.edit-with-banner {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 header {
   background: rgba(7, 10, 18, 0.72);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
-  padding: 13px 18px;
+  padding: calc(13px + env(safe-area-inset-top, 0px)) 18px 13px 18px;
   border-bottom: 1px solid var(--card-border);
   position: sticky;
   top: 0;
@@ -68,12 +93,7 @@ header {
   gap: 10px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
 .brand-logo {
   width: 46px;
@@ -88,13 +108,7 @@ header {
   flex-shrink: 0;
 }
 
-.brand-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
 .brand-text h1 {
   font-size: 1.04rem;
@@ -105,28 +119,27 @@ header {
   white-space: nowrap;
 }
 
-.brand-text p {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
+.brand-text p { font-size: 0.72rem; color: var(--text-muted); }
 
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
+.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-.btn-security {
+.btn-security,
+.btn-privacy {
   background: rgba(251, 191, 36, 0.12);
   color: var(--gold-light);
   border: 1px solid rgba(251, 191, 36, 0.3);
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.btn-privacy.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
 .badge-live {
@@ -140,10 +153,44 @@ header {
   white-space: nowrap;
 }
 
-.container {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 18px 14px;
+.container { max-width: 600px; margin: 0 auto; padding: 18px 14px; }
+
+.backup-reminder {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fef3c7;
+  font-size: 0.8rem;
+}
+
+.backup-reminder.show { display: flex; }
+.backup-reminder-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.btn-reminder-export {
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  color: #070a12;
+  border: none;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-reminder-dismiss {
+  background: rgba(15, 23, 42, 0.7);
+  color: #cbd5e1;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 5px 8px;
+  font-size: 0.74rem;
+  cursor: pointer;
 }
 
 .hero-card {
@@ -169,11 +216,7 @@ header {
   background: linear-gradient(90deg, transparent, var(--gold-light), var(--cyan-accent), var(--emerald), transparent);
 }
 
-.hero-label {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  font-weight: 600;
-}
+.hero-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
 
 .hero-amount {
   font-size: 2.05rem;
@@ -185,13 +228,7 @@ header {
   margin-bottom: 14px;
 }
 
-.hero-stats {
-  display: flex;
-  gap: 8px;
-  border-top: 1px solid var(--card-border);
-  padding-top: 14px;
-  flex-wrap: wrap;
-}
+.hero-stats { display: flex; gap: 8px; border-top: 1px solid var(--card-border); padding-top: 14px; flex-wrap: wrap; }
 
 .stat-pill {
   background: rgba(255, 255, 255, 0.04);
@@ -205,16 +242,15 @@ header {
   gap: 6px;
 }
 
-.stat-pill strong {
-  color: #ffffff;
+.stat-pill strong { color: #ffffff; }
+.stat-pill.overdue-pill {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+  cursor: pointer;
 }
 
-.backup-bar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
-}
+.backup-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
 
 .btn-backup,
 .btn-restore-backup {
@@ -232,25 +268,9 @@ header {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.btn-backup:active,
-.btn-restore-backup:active,
-.btn-submit:active,
-.chip-btn:active,
-.nav-item:active {
-  transform: scale(0.98);
-}
-
-.btn-backup {
-  background: rgba(99, 102, 241, 0.14);
-  color: #c7d2fe;
-  border: 1px solid rgba(99, 102, 241, 0.34);
-}
-
-.btn-restore-backup {
-  background: rgba(16, 185, 129, 0.13);
-  color: #a7f3d0;
-  border: 1px solid rgba(16, 185, 129, 0.34);
-}
+.btn-backup:active, .btn-restore-backup:active, .btn-submit:active, .chip-btn:active, .nav-item:active { transform: scale(0.98); }
+.btn-backup { background: rgba(99, 102, 241, 0.14); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.34); }
+.btn-restore-backup { background: rgba(16, 185, 129, 0.13); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.34); }
 
 .glass-panel {
   background: var(--card-glass);
@@ -263,27 +283,9 @@ header {
   box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-.panel-title {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.form-group {
-  margin-bottom: 12px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 5px;
-  font-weight: 600;
-}
+.panel-title { font-size: 0.96rem; font-weight: 700; color: var(--text-main); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
 
 .form-control {
   width: 100%;
@@ -298,16 +300,8 @@ header {
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.form-control:focus {
-  border-color: var(--gold);
-  box-shadow: var(--ring);
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
+.form-control:focus { border-color: var(--gold); box-shadow: var(--ring); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .btn-submit {
   width: 100%;
@@ -323,219 +317,69 @@ header {
   box-shadow: 0 12px 26px -10px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.search-wrapper {
-  position: relative;
-  margin-bottom: 11px;
+.search-wrapper { position: relative; margin-bottom: 11px; }
+.search-wrapper input { width: 100%; padding: 13px 42px 13px 16px; border-radius: 18px; border: 1px solid var(--card-border); background: var(--card-glass); backdrop-filter: blur(14px); color: var(--text-main); font-size: 0.88rem; outline: none; }
+.search-wrapper input:focus { border-color: var(--cyan-accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+.search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+.chips-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+.chips-bar::-webkit-scrollbar { display: none; }
+.chip-btn { border: 1px solid var(--card-border); background: var(--card-glass); color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.chip-btn.active { background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(56, 189, 248, 0.18)); color: #e0f2fe; border-color: rgba(125, 211, 252, 0.45); }
+.chip-btn[data-filter="overdue"].active {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.55);
 }
 
-.search-wrapper input {
-  width: 100%;
-  padding: 13px 42px 13px 16px;
-  border-radius: 18px;
-  border: 1px solid var(--card-border);
-  background: var(--card-glass);
-  backdrop-filter: blur(14px);
-  color: var(--text-main);
-  font-size: 0.88rem;
-  outline: none;
+.debt-list { display: flex; flex-direction: column; gap: 12px; }
+.album-card { background: var(--card-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.album-card.overdue-card {
+  border-color: rgba(239, 68, 68, 0.48);
+  box-shadow: 0 14px 32px -14px rgba(239, 68, 68, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-
-.search-wrapper input:focus {
-  border-color: var(--cyan-accent);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-}
-
-.search-icon {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-}
-
-.chips-bar {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 14px;
-  scrollbar-width: none;
-}
-
-.chips-bar::-webkit-scrollbar {
-  display: none;
-}
-
-.chip-btn {
-  border: 1px solid var(--card-border);
-  background: var(--card-glass);
-  color: var(--text-muted);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.chip-btn.active {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(56, 189, 248, 0.18));
-  color: #e0f2fe;
-  border-color: rgba(125, 211, 252, 0.45);
-}
-
-.debt-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.album-card {
-  background: var(--card-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--card-border);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.album-header {
-  padding: 16px 17px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  gap: 12px;
-}
-
-.album-info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  flex: 1;
-}
-
-.customer-name {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.phone-chip {
-  font-size: 0.71rem;
-  color: #bae6fd;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+.album-header { padding: 16px 17px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; }
+.album-info { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.customer-name { font-size: 0.98rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.phone-chip { font-size: 0.71rem; color: #bae6fd; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); padding: 1px 8px; border-radius: 999px; direction: ltr; unicode-bidi: isolate; }
+.overdue-chip {
+  font-size: 0.7rem;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
   padding: 1px 8px;
   border-radius: 999px;
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-.album-meta {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.progress-wrap {
-  margin-top: 4px;
-  width: 100%;
-  max-width: 245px;
-}
-
-.progress-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.69rem;
-  color: #cbd5e1;
-  margin-bottom: 4px;
-}
-
-.progress-track {
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #10b981, #38bdf8);
-  border-radius: 999px;
-}
-
-.album-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.debt-price {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--gold-light);
-  background: rgba(245, 158, 11, 0.12);
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 158, 11, 0.28);
-  white-space: nowrap;
-}
-
-.archive-card .debt-price {
-  color: #6ee7b7;
-  background: rgba(16, 185, 129, 0.13);
-  border-color: rgba(16, 185, 129, 0.3);
-}
-
-.toggle-icon {
-  font-size: 0.73rem;
-  color: #93c5fd;
   font-weight: 700;
 }
-
-.album-body {
-  display: none;
-  padding: 0 15px 15px 15px;
-  border-top: 1px solid var(--card-border);
-  background: rgba(7, 11, 20, 0.52);
+.due-chip {
+  font-size: 0.7rem;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  padding: 1px 8px;
+  border-radius: 999px;
 }
-
-.album-card.open .album-body {
-  display: block;
+.album-meta { font-size: 0.75rem; color: var(--text-muted); }
+.progress-wrap { margin-top: 4px; width: 100%; max-width: 245px; }
+.progress-labels { display: flex; justify-content: space-between; font-size: 0.69rem; color: #cbd5e1; margin-bottom: 4px; }
+.progress-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); border-radius: 999px; }
+.album-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.debt-price { font-size: 0.92rem; font-weight: 700; color: var(--gold-light); background: rgba(245, 158, 11, 0.12); padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(245, 158, 11, 0.28); white-space: nowrap; }
+.album-card.overdue-card .debt-price {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.42);
 }
+.archive-card .debt-price { color: #6ee7b7; background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.3); }
+.toggle-icon { font-size: 0.73rem; color: #93c5fd; font-weight: 700; }
+.album-body { display: none; padding: 0 15px 15px 15px; border-top: 1px solid var(--card-border); background: rgba(7, 11, 20, 0.52); }
+.album-card.open .album-body { display: block; }
+.album-actions-top { display: flex; gap: 7px; padding: 12px 0 8px 0; flex-wrap: wrap; }
 
-.album-actions-top {
-  display: flex;
-  gap: 7px;
-  padding: 12px 0 8px 0;
-  flex-wrap: wrap;
+.btn-quick-add, .btn-phone, .btn-invoice, .btn-copy, .btn-edit, .btn-partial, .btn-restore, .btn-whatsapp, .btn-paid, .btn-delete-active {
+  padding: 7px 11px; border-radius: 11px; font-size: 0.74rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
 }
-
-.btn-quick-add,
-.btn-phone,
-.btn-invoice,
-.btn-copy,
-.btn-edit,
-.btn-partial,
-.btn-restore,
-.btn-whatsapp,
-.btn-paid,
-.btn-delete-active {
-  padding: 7px 11px;
-  border-radius: 11px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-
 .btn-quick-add { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
 .btn-phone { background: rgba(148, 163, 184, 0.14); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.3); }
 .btn-invoice { background: rgba(245, 158, 11, 0.15); color: var(--gold-light); border: 1px solid rgba(245, 158, 11, 0.35); }
@@ -547,98 +391,44 @@ header {
 .btn-paid { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
 .btn-delete-active { background: rgba(220, 38, 38, 0.2); color: #fecaca; border: 1px solid rgba(220, 38, 38, 0.44); }
 
-.album-item {
-  background: rgba(15, 23, 42, 0.88);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 12px 13px;
-  margin-top: 9px;
-}
-
-.album-item-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
+.album-item { background: rgba(15, 23, 42, 0.88); border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 13px; margin-top: 9px; }
+.album-item.overdue-item { border-color: rgba(239, 68, 68, 0.42); }
+.album-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
 .album-item-title { font-size: 0.88rem; color: #f1f5f9; font-weight: 700; }
 .album-item-price-box { text-align: left; white-space: nowrap; }
 .album-item-price { font-size: 0.85rem; color: var(--gold-light); font-weight: 700; }
 .archive-card .album-item-price { color: #6ee7b7; }
 .album-item-sub { font-size: 0.72rem; color: var(--text-muted); }
 
-.payments-log {
-  margin: 8px 0;
-  padding: 8px 11px;
-  border-radius: 12px;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px dashed rgba(16, 185, 129, 0.28);
-  font-size: 0.76rem;
-  color: #a7f3d0;
-}
-
+.payments-log { margin: 8px 0; padding: 8px 11px; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.28); font-size: 0.76rem; color: #a7f3d0; }
 .payments-log-title { font-weight: 700; margin-bottom: 4px; color: var(--emerald); }
 .payment-row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
-
-.album-item-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 9px;
-  flex-wrap: wrap;
-}
-
+.album-item-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 9px; flex-wrap: wrap; }
 .debt-date { font-size: 0.75rem; color: var(--text-muted); }
+.debt-date.overdue-text { color: #fca5a5; font-weight: 700; }
 .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-
-.empty-box {
-  text-align: center;
-  padding: 40px 18px;
-  background: var(--card-glass);
-  border-radius: 20px;
-  border: 1px dashed var(--card-border);
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
+.empty-box { text-align: center; padding: 40px 18px; background: var(--card-glass); border-radius: 20px; border: 1px dashed var(--card-border); color: var(--text-muted); font-size: 0.9rem; }
 
 .bottom-nav {
   position: fixed;
-  bottom: 12px;
+  bottom: calc(12px + var(--safe-bottom));
   left: 14px;
   right: 14px;
   max-width: 572px;
   margin: 0 auto;
-  background: rgba(10, 15, 28, 0.84);
+  background: rgba(10, 15, 28, 0.88);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 22px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 7px 6px calc(7px + env(safe-area-inset-bottom) * 0.25);
+  padding: 7px 6px;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
   z-index: 150;
 }
 
-.nav-item {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 0.73rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 7px 4px;
-  border-radius: 15px;
-}
-
+.nav-item { border: none; background: transparent; color: var(--text-muted); font-size: 0.73rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 4px; border-radius: 15px; }
 .nav-item span:first-child { font-size: 1.08rem; }
 .nav-item.active { color: var(--gold-light); background: rgba(245, 158, 11, 0.16); }
 
@@ -666,133 +456,26 @@ header {
   white-space: nowrap;
 }
 
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-  pointer-events: auto;
-}
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast-undo-btn { border: 1px solid rgba(251, 191, 36, 0.55); background: rgba(245, 158, 11, 0.22); color: #fde68a; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
-.toast-undo-btn {
-  border: 1px solid rgba(251, 191, 36, 0.55);
-  background: rgba(245, 158, 11, 0.22);
-  color: #fde68a;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* Lock Screen */
-.lock-screen {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18), rgba(7, 10, 18, 0.98) 65%);
-  backdrop-filter: blur(22px);
-  z-index: 500;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
+.lock-screen { position: fixed; inset: 0; background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18), rgba(7, 10, 18, 0.98) 65%); backdrop-filter: blur(22px); z-index: 500; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
 .lock-screen.active { display: flex; }
-
-.lock-box {
-  width: 100%;
-  max-width: 340px;
-  text-align: center;
-}
-
-.lock-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 22px;
-  overflow: hidden;
-  margin: 0 auto 12px;
-  border: 2px solid rgba(251, 191, 36, 0.55);
-  box-shadow: 0 14px 32px rgba(245, 158, 11, 0.25);
-}
-
-.lock-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
+.lock-box { width: 100%; max-width: 340px; text-align: center; }
+.lock-avatar { width: 72px; height: 72px; border-radius: 22px; overflow: hidden; margin: 0 auto 12px; border: 2px solid rgba(251, 191, 36, 0.55); box-shadow: 0 14px 32px rgba(245, 158, 11, 0.25); }
+.lock-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .lock-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; }
 .lock-sub { font-size: 0.82rem; color: var(--text-muted); margin: 4px 0 18px; }
-
-.pin-dots {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.pin-dot {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2px solid rgba(251, 191, 36, 0.5);
-  background: transparent;
-  transition: all 0.15s ease;
-}
-
-.pin-dot.filled {
-  background: var(--gold-light);
-  border-color: var(--gold-light);
-  transform: scale(1.1);
-}
-
-.pin-pad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.pin-key {
-  height: 58px;
-  border-radius: 18px;
-  border: 1px solid var(--card-border);
-  background: rgba(15, 23, 42, 0.88);
-  color: #ffffff;
-  font-size: 1.2rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
+.pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(251, 191, 36, 0.5); background: transparent; transition: all 0.15s ease; }
+.pin-dot.filled { background: var(--gold-light); border-color: var(--gold-light); transform: scale(1.1); }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pin-key { height: 58px; border-radius: 18px; border: 1px solid var(--card-border); background: rgba(15, 23, 42, 0.88); color: #ffffff; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
 .pin-key:active { background: rgba(245, 158, 11, 0.22); transform: scale(0.96); }
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 6, 14, 0.78);
-  backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 220;
-  overflow-y: auto;
-}
-
+.modal-backdrop { position: fixed; inset: 0; background: rgba(3, 6, 14, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 220; overflow-y: auto; }
 .modal-backdrop.active { display: flex; }
-
-.modal-card {
-  width: 100%;
-  max-width: 445px;
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
-  padding: 20px;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
-  max-height: 92vh;
-  overflow-y: auto;
-}
-
+.modal-card { width: 100%; max-width: 445px; background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 24px; padding: 20px; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72); max-height: 92vh; overflow-y: auto; }
 .modal-title { font-size: 1.02rem; font-weight: 700; color: var(--gold-light); margin-bottom: 6px; }
 .modal-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
 .modal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
@@ -867,6 +550,7 @@ header {
     </div>
   </div>
   <div class="header-actions">
+    <button type="button" class="btn-privacy" id="privacyBtn" title="شاردنەوەی بڕە پارەکان">👁</button>
     <button type="button" class="btn-security" id="pinSettingsBtn">🔑 PIN</button>
     <span class="badge-live">● ئۆفلاین</span>
   </div>
@@ -878,12 +562,21 @@ header {
 </div>
 
 <div class="container">
+  <div class="backup-reminder" id="backupReminder">
+    <span id="backupReminderText">⚠️ ماوەیەکە باکئەپی JSON هەناردە نەکراوە.</span>
+    <div class="backup-reminder-actions">
+      <button type="button" class="btn-reminder-export" id="reminderExportBtn">هەناردە</button>
+      <button type="button" class="btn-reminder-dismiss" id="reminderDismissBtn">✕</button>
+    </div>
+  </div>
+
   <div class="hero-card">
     <div class="hero-label" id="heroLabel">کۆی گشتی قەرزی ماوە لە لای کڕیاران</div>
     <div class="hero-amount" id="totalAmount">0 دینار</div>
     <div class="hero-stats">
       <div class="stat-pill"><span>📁 ژمارەی ئەلبووم:</span><strong id="totalCount">0</strong></div>
       <div class="stat-pill"><span>📊 ڕێژەی واسڵ:</span><strong id="overallProgressText">0%</strong></div>
+      <div class="stat-pill overdue-pill" id="overdueStatPill" title="فلتەرکردنی دواکەوتووەکان"><span>⏰ دواکەوتوو:</span><strong id="overdueCountText">0</strong></div>
       <div class="stat-pill"><span>🏪 لق:</span><strong>ئیسماوا</strong></div>
     </div>
   </div>
@@ -925,6 +618,11 @@ header {
         </div>
       </div>
 
+      <div class="form-group">
+        <label for="dueDate">بەرواری دانەوە / وەرگرتنەوە (بەپێی ویست)</label>
+        <input type="date" id="dueDate" class="form-control">
+      </div>
+
       <button type="submit" class="btn-submit">+ زیادکردن بۆ ئەلبوومی قەرزدار</button>
     </form>
   </div>
@@ -936,6 +634,7 @@ header {
 
   <div class="chips-bar" id="chipsBar">
     <button type="button" class="chip-btn active" data-filter="all">هەموو</button>
+    <button type="button" class="chip-btn" data-filter="overdue">⏰ دواکەوتووەکان</button>
     <button type="button" class="chip-btn" data-filter="high">قەرزی زۆر</button>
     <button type="button" class="chip-btn" data-filter="partial">بەشێک دراو</button>
     <button type="button" class="chip-btn" data-filter="phone">خاوەن ژمارە</button>
@@ -954,11 +653,15 @@ header {
 <div class="modal-backdrop" id="pinModal" aria-hidden="true">
   <div class="modal-card">
     <div class="modal-title">🔑 ڕێکخستنی قفڵی PIN</div>
-    <div class="modal-sub">٤ ژمارە دابنێ بۆ قفڵکردنی ئەپەکە کاتێک کەسێکی تر مۆبایلەکە بگرێت.</div>
+    <div class="modal-sub">٤ ژمارە دابنێ و دووبارەی بکەرەوە بۆ دڵنیابوونەوە.</div>
     <form id="pinForm">
       <div class="form-group">
         <label for="newPinInput">PIN کۆدی نوێ (٤ ژمارە)</label>
         <input type="password" id="newPinInput" class="form-control" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="نموونە: 1234" required>
+      </div>
+      <div class="form-group">
+        <label for="confirmPinInput">دووبارەکردنەوەی PIN</label>
+        <input type="password" id="confirmPinInput" class="form-control" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="هەمان ٤ ژمارە بنووسە" required>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-cancel" id="cancelPinModalBtn">داخستن</button>
@@ -993,7 +696,7 @@ header {
 <div class="modal-backdrop" id="editDebtModal" aria-hidden="true">
   <div class="modal-card">
     <div class="modal-title">✏️ دەستکاریکردنی قەرز</div>
-    <div class="modal-sub">ناو، ژمارە، کاڵا یان بڕی قەرز چاک بکە بەبێ سڕینەوە.</div>
+    <div class="modal-sub">ناو، ژمارە، کاڵا، بڕ یان بەرواری دانەوە چاک بکە بەبێ سڕینەوە.</div>
     <form id="editDebtForm">
       <div class="grid-2">
         <div class="form-group"><label for="editNameInput">ناوی کڕیار</label><input type="text" id="editNameInput" class="form-control" required></div>
@@ -1004,6 +707,7 @@ header {
         <div class="form-group"><label for="editOriginalInput">کۆی سەرەکی (دینار)</label><input type="number" id="editOriginalInput" class="form-control" min="1" required></div>
         <div class="form-group"><label for="editDateInput">بەرواری کڕین</label><input type="date" id="editDateInput" class="form-control" required></div>
       </div>
+      <div class="form-group"><label for="editDueDateInput">بەرواری دانەوە</label><input type="date" id="editDueDateInput" class="form-control"></div>
       <div class="modal-actions">
         <button type="button" class="btn-cancel" id="cancelEditDebtBtn">پاشگەزبوونەوە</button>
         <button type="submit" class="btn-confirm-pay">✓ پاشەکەوتکردن</button>
@@ -1043,8 +747,30 @@ header {
 
 <script>
 (function() {
+  try {
+    var manifestData = {
+      name: "یاسین فۆن ئیسماوا",
+      short_name: "یاسین فۆن",
+      start_url: ".",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#070a12",
+      theme_color: "#070a12"
+    };
+    var blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+    var link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) {}
+})();
+
+(function() {
   var LOGO_SRC = "./1797642700036.jpg";
   var PIN_KEY = "yasin_phone_pin_v1";
+  var PRIVACY_KEY = "yasin_privacy_mode_v1";
+  var LAST_BACKUP_KEY = "yasin_last_backup_v1";
+  var BACKUP_REMINDER_DAYS = 7;
 
   function getTodayString() {
     var now = new Date();
@@ -1070,6 +796,15 @@ header {
   var activeInvoiceIsArchive = false;
   var toastTimer = null;
   var lastDeletedSnapshot = null;
+  var privacyMode = false;
+  try { privacyMode = localStorage.getItem(PRIVACY_KEY) === "1"; } catch (e) {}
+
+  function isDebtOverdue(debt, isArchive) {
+    if (isArchive) return false;
+    if (!debt || !debt.dueDate) return false;
+    if ((Number(debt.amount) || 0) <= 0) return false;
+    return String(debt.dueDate) < getTodayString();
+  }
 
   var toastEl = document.getElementById("toastEl");
   var toastTextEl = document.getElementById("toastText");
@@ -1103,7 +838,60 @@ header {
     showToast("قەرزەکە گەڕێندرایەوە ↩");
   });
 
-  // PIN Lock Logic
+  // Privacy Mode
+  var privacyBtn = document.getElementById("privacyBtn");
+  function refreshPrivacyButton() {
+    privacyBtn.textContent = privacyMode ? "🙈" : "👁";
+    privacyBtn.classList.toggle("active", privacyMode);
+  }
+  refreshPrivacyButton();
+
+  privacyBtn.addEventListener("click", function() {
+    privacyMode = !privacyMode;
+    try { localStorage.setItem(PRIVACY_KEY, privacyMode ? "1" : "0"); } catch (e) {}
+    refreshPrivacyButton();
+    renderDebts(searchInput ? searchInput.value : "");
+    showToast(privacyMode ? "دۆخی تایبەتی چالاک کرا 🙈" : "بڕە پارەکان پیشان دران 👁");
+  });
+
+  function formatMoney(num) {
+    if (privacyMode) return "•••••";
+    return (Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  // Backup Auto-Reminder
+  var backupReminderEl = document.getElementById("backupReminder");
+  var backupReminderTextEl = document.getElementById("backupReminderText");
+  var reminderExportBtn = document.getElementById("reminderExportBtn");
+  var reminderDismissBtn = document.getElementById("reminderDismissBtn");
+  var reminderDismissedThisSession = false;
+
+  function checkBackupReminder() {
+    if (reminderDismissedThisSession) { backupReminderEl.classList.remove("show"); return; }
+    var lastTs = 0;
+    try { lastTs = Number(localStorage.getItem(LAST_BACKUP_KEY) || 0); } catch (e) {}
+    if (!lastTs) {
+      if (debts.length > 0 || paidArchive.length > 0) {
+        backupReminderTextEl.textContent = "⚠️ هێشتا باکئەپی JSON هەناردە نەکراوە.";
+        backupReminderEl.classList.add("show");
+      }
+      return;
+    }
+    var daysSince = (Date.now() - lastTs) / (1000 * 60 * 60 * 24);
+    if (daysSince >= BACKUP_REMINDER_DAYS) {
+      backupReminderTextEl.textContent = "⚠️ " + Math.floor(daysSince) + " ڕۆژە باکئەپی JSON هەناردە نەکراوە.";
+      backupReminderEl.classList.add("show");
+    } else {
+      backupReminderEl.classList.remove("show");
+    }
+  }
+
+  reminderDismissBtn.addEventListener("click", function() {
+    reminderDismissedThisSession = true;
+    backupReminderEl.classList.remove("show");
+  });
+
+  // PIN Lock Logic + Confirm PIN
   var lockScreen = document.getElementById("lockScreen");
   var lockSubText = document.getElementById("lockSubText");
   var pinDots = document.querySelectorAll("#pinDots .pin-dot");
@@ -1111,18 +899,15 @@ header {
   var pinModal = document.getElementById("pinModal");
   var pinForm = document.getElementById("pinForm");
   var newPinInput = document.getElementById("newPinInput");
+  var confirmPinInput = document.getElementById("confirmPinInput");
   var cancelPinModalBtn = document.getElementById("cancelPinModalBtn");
   var disablePinBtn = document.getElementById("disablePinBtn");
   var enteredPin = "";
 
-  function getSavedPin() {
-    try { return localStorage.getItem(PIN_KEY) || ""; } catch (e) { return ""; }
-  }
+  function getSavedPin() { try { return localStorage.getItem(PIN_KEY) || ""; } catch (e) { return ""; } }
 
   function updatePinDots() {
-    for (var i = 0; i < pinDots.length; i++) {
-      pinDots[i].classList.toggle("filled", i < enteredPin.length);
-    }
+    for (var i = 0; i < pinDots.length; i++) pinDots[i].classList.toggle("filled", i < enteredPin.length);
   }
 
   function refreshPinButton() {
@@ -1164,18 +949,13 @@ header {
   });
 
   pinSettingsBtn.addEventListener("click", function() {
-    if (getSavedPin()) {
-      lockApp();
-    } else {
-      newPinInput.value = "";
-      refreshPinButton();
-      pinModal.classList.add("active");
-    }
+    if (getSavedPin()) { lockApp(); }
+    else { newPinInput.value = ""; confirmPinInput.value = ""; refreshPinButton(); pinModal.classList.add("active"); }
   });
 
   pinSettingsBtn.addEventListener("contextmenu", function(e) {
     e.preventDefault();
-    newPinInput.value = getSavedPin();
+    newPinInput.value = ""; confirmPinInput.value = "";
     refreshPinButton();
     pinModal.classList.add("active");
   });
@@ -1187,10 +967,13 @@ header {
     refreshPinButton();
     showToast("قفڵی PIN لابرا 🔓");
   });
+
   pinForm.addEventListener("submit", function(e) {
     e.preventDefault();
     var val = newPinInput.value.trim();
+    var conf = confirmPinInput.value.trim();
     if (!/^\d{4}$/.test(val)) { showToast("تەنها ٤ ژمارە بنووسە"); return; }
+    if (val !== conf) { showToast("PIN و دووبارەکردنەوەکەی یەک نین ❌"); return; }
     try { localStorage.setItem(PIN_KEY, val); } catch (e) {}
     pinModal.classList.remove("active");
     refreshPinButton();
@@ -1237,7 +1020,18 @@ header {
     for (var i = 0; i < payments.length; i++) paidSum += Number(payments[i].amount) || 0;
     var remaining = Number(d.amount);
     if (payments.length > 0) remaining = Math.max(0, orig - paidSum);
-    return { id: d.id, name: d.name, phone: normalizePhone(d.phone || ""), item: d.item, originalAmount: orig || remaining, amount: remaining, date: d.date, payments: payments, paidAt: d.paidAt || null };
+    return {
+      id: d.id,
+      name: d.name,
+      phone: normalizePhone(d.phone || ""),
+      item: d.item,
+      originalAmount: orig || remaining,
+      amount: remaining,
+      date: d.date,
+      dueDate: d.dueDate || "",
+      payments: payments,
+      paidAt: d.paidAt || null
+    };
   }
 
   debts = loadArray(storageKey).map(normalizeDebtRecord);
@@ -1252,6 +1046,8 @@ header {
   var totalAmountEl = document.getElementById("totalAmount");
   var totalCountEl = document.getElementById("totalCount");
   var overallProgressTextEl = document.getElementById("overallProgressText");
+  var overdueCountTextEl = document.getElementById("overdueCountText");
+  var overdueStatPill = document.getElementById("overdueStatPill");
   var customerSuggestions = document.getElementById("customerSuggestions");
   var customerNameInput = document.getElementById("customerName");
   var customerPhoneInput = document.getElementById("customerPhone");
@@ -1275,6 +1071,7 @@ header {
   var editItemInput = document.getElementById("editItemInput");
   var editOriginalInput = document.getElementById("editOriginalInput");
   var editDateInput = document.getElementById("editDateInput");
+  var editDueDateInput = document.getElementById("editDueDateInput");
   var cancelEditDebtBtn = document.getElementById("cancelEditDebtBtn");
 
   var phoneModal = document.getElementById("phoneModal");
@@ -1291,6 +1088,20 @@ header {
 
   var navItems = document.querySelectorAll(".nav-item");
   var chipBtns = document.querySelectorAll(".chip-btn");
+
+  function activateFilterChip(filterName) {
+    currentChip = filterName;
+    for (var k = 0; k < chipBtns.length; k++) {
+      chipBtns[k].classList.toggle("active", chipBtns[k].getAttribute("data-filter") === filterName);
+    }
+    renderDebts(searchInput ? searchInput.value : "");
+  }
+
+  overdueStatPill.addEventListener("click", function() {
+    currentTab = "active";
+    activateFilterChip(currentChip === "overdue" ? "all" : "overdue");
+    document.getElementById("chipsBar").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
 
   function setActiveNav(navName) {
     for (var i = 0; i < navItems.length; i++) navItems[i].classList.toggle("active", navItems[i].getAttribute("data-nav") === navName);
@@ -1309,9 +1120,7 @@ header {
 
   for (var c = 0; c < chipBtns.length; c++) {
     chipBtns[c].addEventListener("click", function() {
-      currentChip = this.getAttribute("data-filter");
-      for (var k = 0; k < chipBtns.length; k++) chipBtns[k].classList.toggle("active", chipBtns[k] === this);
-      renderDebts(searchInput ? searchInput.value : "");
+      activateFilterChip(this.getAttribute("data-filter"));
     });
   }
 
@@ -1327,12 +1136,17 @@ header {
     return out;
   }
 
-  exportBackupBtn.addEventListener("click", function() {
+  function triggerBackupExport() {
     var blob = new Blob([JSON.stringify({ app: "yasin_phone_ismawa", version: 3, exportedAt: new Date().toISOString(), debts: debts, paidArchive: paidArchive }, null, 2)], { type: "application/json;charset=utf-8" });
     var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "yasin-backup-" + getTodayString() + ".json";
     document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    try { localStorage.setItem(LAST_BACKUP_KEY, String(Date.now())); } catch (e) {}
+    checkBackupReminder();
     showToast("فایلی باکئەپ داگیرا 📤");
-  });
+  }
+
+  exportBackupBtn.addEventListener("click", triggerBackupExport);
+  reminderExportBtn.addEventListener("click", triggerBackupExport);
 
   importBackupBtn.addEventListener("click", function() { importFileInput.value = ""; importFileInput.click(); });
   importFileInput.addEventListener("change", function(e) {
@@ -1370,7 +1184,7 @@ header {
     if (idx === -1) return;
     var item = debts[idx]; var remaining = Number(item.amount) || 0; var payments = Array.isArray(item.payments) ? item.payments.slice() : [];
     if (remaining > 0) payments.unshift({ id: Date.now() + Math.floor(Math.random() * 1000), amount: remaining, date: getTodayString() });
-    paidArchive.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: Number(item.originalAmount) || (remaining + getPaidTotal(item)), amount: 0, date: item.date, payments: payments, paidAt: getTodayString() });
+    paidArchive.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: Number(item.originalAmount) || (remaining + getPaidTotal(item)), amount: 0, date: item.date, dueDate: item.dueDate || "", payments: payments, paidAt: getTodayString() });
     debts.splice(idx, 1);
   }
 
@@ -1378,9 +1192,11 @@ header {
     var map = {}, order = [];
     for (var i = 0; i < list.length; i++) {
       var d = list[i]; var cleanName = normalizeName(d.name); var key = cleanName.toLowerCase();
-      if (!map[key]) { map[key] = { key: key, name: cleanName, phone: d.phone || "", totalRemaining: 0, totalPaid: 0, totalOriginal: 0, items: [] }; order.push(key); }
+      if (!map[key]) { map[key] = { key: key, name: cleanName, phone: d.phone || "", totalRemaining: 0, totalPaid: 0, totalOriginal: 0, overdueCount: 0, earliestDueDate: "", items: [] }; order.push(key); }
       if (!map[key].phone && d.phone) map[key].phone = d.phone;
       var paidSum = getPaidTotal(d); var origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
+      if (isDebtOverdue(d, false)) map[key].overdueCount += 1;
+      if (d.dueDate && (!map[key].earliestDueDate || d.dueDate < map[key].earliestDueDate)) map[key].earliestDueDate = d.dueDate;
       map[key].items.push(d); map[key].totalRemaining += Number(d.amount) || 0; map[key].totalPaid += paidSum; map[key].totalOriginal += origAmt;
     }
     return order.map(function(k) { return map[k]; });
@@ -1395,7 +1211,8 @@ header {
     var lines = ["سڵاو بەڕێز " + group.name, isArchive ? "پسوولەی واسڵکردن لە (یاسین فۆن ئیسماوا):" : "کەشفی قەرز لە (یاسین فۆن ئیسماوا):", ""];
     for (var m = 0; m < group.items.length; m++) {
       var it = group.items[m]; var itPaid = getPaidTotal(it);
-      lines.push((m + 1) + ". " + it.item + (isArchive ? " | واسڵ: " + formatNumber(itPaid || it.originalAmount) + " د.ع" : " | ماوە: " + formatNumber(it.amount) + " د.ع"));
+      var dueNote = (!isArchive && it.dueDate) ? (" | دانەوە: " + it.dueDate + (isDebtOverdue(it, false) ? " (دواکەوتوو!)" : "")) : "";
+      lines.push((m + 1) + ". " + it.item + (isArchive ? " | واسڵ: " + formatNumber(itPaid || it.originalAmount) + " د.ع" : " | ماوە: " + formatNumber(it.amount) + " د.ع") + dueNote);
     }
     lines.push("", "کۆی سەرەکی: " + formatNumber(group.totalOriginal) + " دینار", "کۆی دراو: " + formatNumber(group.totalPaid) + " دینار", "کۆی ماوە: " + formatNumber(isArchive ? 0 : group.totalRemaining) + " دینار", "سوپاس بۆ متمانەتان.");
     return lines.join("\n");
@@ -1405,6 +1222,7 @@ header {
     var debt = debts.find(function(item) { return Number(item.id) === Number(debtId); }); if (!debt) return;
     activeEditDebtId = debt.id; editNameInput.value = debt.name; editDebtPhoneInput.value = debt.phone || ""; editItemInput.value = debt.item;
     editOriginalInput.value = Number(debt.originalAmount) || Number(debt.amount) || 0; editDateInput.value = debt.date || getTodayString();
+    editDueDateInput.value = debt.dueDate || "";
     editDebtModal.classList.add("active");
   }
   function closeEditDebtModal() { activeEditDebtId = null; editDebtModal.classList.remove("active"); }
@@ -1415,9 +1233,10 @@ header {
     var idx = debts.findIndex(function(item) { return Number(item.id) === Number(activeEditDebtId); }); if (idx === -1) return;
     var target = debts[idx]; var newName = normalizeName(editNameInput.value); var newPhone = normalizePhone(editDebtPhoneInput.value);
     var newItem = editItemInput.value.trim(); var newOrig = Number(editOriginalInput.value); var newDate = editDateInput.value || getTodayString();
+    var newDue = editDueDateInput.value || "";
     if (!newName || !newItem || isNaN(newOrig) || newOrig <= 0) return;
     target.name = newName; target.phone = newPhone; target.item = newItem; target.originalAmount = newOrig;
-    target.amount = Math.max(0, newOrig - getPaidTotal(target)); target.date = newDate;
+    target.amount = Math.max(0, newOrig - getPaidTotal(target)); target.date = newDate; target.dueDate = newDue;
     if (newPhone) setPhoneForKey(newName.toLowerCase(), newPhone);
     closeEditDebtModal(); saveAndRender(); showToast("قەرزەکە نوێ کرایەوە ✏️");
   });
@@ -1426,12 +1245,13 @@ header {
     activeInvoiceGroup = group; activeInvoiceIsArchive = isArchive;
     var rowsHtml = group.items.map(function(d, i) {
       var paidSum = getPaidTotal(d); var origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
-      return "<tr><td>" + (i + 1) + "</td><td>" + escapeHTML(d.item) + "</td><td>" + formatNumber(origAmt) + "</td><td>" + formatNumber(paidSum) + "</td><td>" + formatNumber(isArchive ? 0 : d.amount) + "</td></tr>";
+      var dueText = (!isArchive && d.dueDate) ? (d.dueDate + (isDebtOverdue(d, false) ? " ⚠️" : "")) : "-";
+      return "<tr><td>" + (i + 1) + "</td><td>" + escapeHTML(d.item) + "</td><td>" + escapeHTML(dueText) + "</td><td>" + formatNumber(origAmt) + "</td><td>" + formatNumber(paidSum) + "</td><td>" + formatNumber(isArchive ? 0 : d.amount) + "</td></tr>";
     }).join("");
     invoiceSheet.innerHTML =
       '<div class="invoice-top"><div class="invoice-logo"><img src="' + LOGO_SRC + '" alt="یاسین فۆن" onerror="this.onerror=null;this.src=\'1797642700036.jpg\';"></div><div class="invoice-shop"><h2>یاسین فۆن ئیسماوا</h2><p>پسوولەی ' + (isArchive ? 'واسڵکردن' : 'قەرز و حسابات') + ' • لق: ئیسماوا</p></div></div>' +
       '<div class="invoice-meta"><div><strong>کڕیار:</strong> ' + escapeHTML(group.name) + '</div>' + (group.phone ? '<div><strong>مۆبایل:</strong> <span dir="ltr">+' + escapeHTML(group.phone) + '</span></div>' : '') + '<div><strong>بەروار:</strong> ' + getTodayString() + '</div></div>' +
-      '<table class="invoice-table"><thead><tr><th>#</th><th>کاڵا</th><th>سەرەکی</th><th>دراو</th><th>ماوە</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+      '<table class="invoice-table"><thead><tr><th>#</th><th>کاڵا</th><th>دانەوە</th><th>سەرەکی</th><th>دراو</th><th>ماوە</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
       '<div class="invoice-summary"><div>کۆی سەرەکی: <strong>' + formatNumber(group.totalOriginal) + ' دینار</strong></div><div>کۆی دراو: <strong>' + formatNumber(group.totalPaid) + ' دینار</strong></div><div>کۆی ماوە: <strong>' + formatNumber(isArchive ? 0 : group.totalRemaining) + ' دینار</strong></div></div>' +
       '<div class="invoice-foot">سوپاس بۆ متمانەتان • یاسین فۆن ئیسماوا</div>';
     invoiceModal.classList.add("active");
@@ -1526,16 +1346,22 @@ header {
     updateSuggestions(activeGroups);
     var isArchive = currentTab === "archive"; setActiveNav(isArchive ? "archive" : "active"); formPanel.style.display = isArchive ? "none" : "block";
     var sourceList = isArchive ? paidArchive : debts, sourceGroups = isArchive ? archiveGroups : activeGroups, openMap = isArchive ? openArchiveAlbums : openAlbums;
-    var heroSum = 0, totalOrigAll = 0, totalPaidAll = 0;
+    var heroSum = 0, totalOrigAll = 0, totalPaidAll = 0, overdueGroupsCount = 0;
     for (var i = 0; i < sourceList.length; i++) {
       var pSum = getPaidTotal(sourceList[i]), oAmt = Number(sourceList[i].originalAmount) || (Number(sourceList[i].amount) + pSum);
       totalOrigAll += oAmt; totalPaidAll += pSum; heroSum += isArchive ? (pSum || oAmt) : (Number(sourceList[i].amount) || 0);
     }
+    for (var og = 0; og < activeGroups.length; og++) if (activeGroups[og].overdueCount > 0) overdueGroupsCount += 1;
+    overdueCountTextEl.textContent = overdueGroupsCount;
+
     var pct = isArchive ? 100 : (totalOrigAll > 0 ? Math.min(100, Math.round((totalPaidAll / totalOrigAll) * 100)) : 0);
     heroLabelEl.textContent = isArchive ? "کۆی گشتی قەرزە واسڵکراوەکان" : "کۆی گشتی قەرزی ماوە لە لای کڕیاران";
-    totalAmountEl.textContent = formatNumber(heroSum) + " دینار"; totalCountEl.textContent = sourceGroups.length; overallProgressTextEl.textContent = pct + "%";
+    totalAmountEl.textContent = formatMoney(heroSum) + (privacyMode ? "" : " دینار");
+    totalCountEl.textContent = sourceGroups.length;
+    overallProgressTextEl.textContent = pct + "%";
 
     var filteredGroups = sourceGroups.filter(function(group) {
+      if (currentChip === "overdue" && (isArchive || group.overdueCount <= 0)) return false;
       if (currentChip === "high" && !isArchive && group.totalRemaining < 100000) return false;
       if (currentChip === "partial" && group.totalPaid <= 0) return false;
       if (currentChip === "phone" && !group.phone) return false;
@@ -1545,7 +1371,7 @@ header {
     });
 
     if (filteredGroups.length === 0) {
-      debtList.innerHTML = '<div class="empty-box">' + (isArchive ? 'هیچ قەرزێکی واسڵکراو لە ئەرشیفدا نییە ✅' : 'هیچ ئەلبوومێکی قەرز نەدۆزرایەوە 📭') + '</div>';
+      debtList.innerHTML = '<div class="empty-box">' + (currentChip === "overdue" ? 'هیچ قەرزێکی دواکەوتوو نییە 🎉' : (isArchive ? 'هیچ قەرزێکی واسڵکراو لە ئەرشیفدا نییە ✅' : 'هیچ ئەلبوومێکی قەرز نەدۆزرایەوە 📭')) + '</div>';
       return;
     }
 
@@ -1553,14 +1379,15 @@ header {
     for (var g = 0; g < filteredGroups.length; g++) {
       var group = filteredGroups[g], isOpen = openMap[group.key] === true, groupPhone = group.phone || findExistingPhoneForKey(group.key);
       group.phone = groupPhone;
+      var isGroupOverdue = !isArchive && group.overdueCount > 0;
       var gPct = isArchive ? 100 : (group.totalOriginal > 0 ? Math.min(100, Math.round((group.totalPaid / group.totalOriginal) * 100)) : 0);
       var albumWaUrl = buildWhatsAppUrl(groupPhone, buildReceiptText(group, isArchive));
 
-      html += '<div class="album-card' + (isArchive ? ' archive-card' : '') + (isOpen ? ' open' : '') + '" data-key="' + escapeHTML(group.key) + '">';
-      html += '<div class="album-header"><div class="album-info"><div class="customer-name">' + (isArchive ? '✅ ' : '📁 ') + escapeHTML(group.name) + (groupPhone ? '<span class="phone-chip">+' + escapeHTML(groupPhone) + '</span>' : '') + '</div>';
-      html += '<div class="album-meta">' + group.items.length + ' قەرز • دراو: ' + formatNumber(group.totalPaid) + ' د.ع</div>';
+      html += '<div class="album-card' + (isArchive ? ' archive-card' : '') + (isGroupOverdue ? ' overdue-card' : '') + (isOpen ? ' open' : '') + '" data-key="' + escapeHTML(group.key) + '">';
+      html += '<div class="album-header"><div class="album-info"><div class="customer-name">' + (isArchive ? '✅ ' : (isGroupOverdue ? '⏰ ' : '📁 ')) + escapeHTML(group.name) + (groupPhone ? '<span class="phone-chip">+' + escapeHTML(groupPhone) + '</span>' : '') + (isGroupOverdue ? '<span class="overdue-chip">دواکەوتوو (' + group.overdueCount + ')</span>' : (group.earliestDueDate && !isArchive ? '<span class="due-chip">دانەوە: ' + escapeHTML(group.earliestDueDate) + '</span>' : '')) + '</div>';
+      html += '<div class="album-meta">' + group.items.length + ' قەرز • دراو: ' + formatMoney(group.totalPaid) + (privacyMode ? '' : ' د.ع') + '</div>';
       html += '<div class="progress-wrap"><div class="progress-labels"><span>واسڵ: ' + gPct + '%</span><span>ماوە: ' + (100 - gPct) + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + gPct + '%"></div></div></div></div>';
-      html += '<div class="album-right"><div class="debt-price">' + formatNumber(isArchive ? (group.totalPaid || group.totalOriginal) : group.totalRemaining) + ' د.ع</div><div class="toggle-icon">' + (isOpen ? '▲ داخستن' : '▼ ئەلبووم') + '</div></div></div>';
+      html += '<div class="album-right"><div class="debt-price">' + formatMoney(isArchive ? (group.totalPaid || group.totalOriginal) : group.totalRemaining) + (privacyMode ? '' : ' د.ع') + '</div><div class="toggle-icon">' + (isOpen ? '▲ داخستن' : '▼ ئەلبووم') + '</div></div></div>';
       html += '<div class="album-body"><div class="album-actions-top">';
       if (!isArchive) {
         html += '<button type="button" class="btn-quick-add" data-name="' + escapeHTML(group.name) + '" data-phone="' + escapeHTML(groupPhone) + '">+ زیادکردن</button>';
@@ -1579,14 +1406,15 @@ header {
       for (var j = 0; j < group.items.length; j++) {
         var d = group.items[j], paidSum = getPaidTotal(d), origAmt = Number(d.originalAmount) || (Number(d.amount) + paidSum);
         var itemPct = isArchive ? 100 : (origAmt > 0 ? Math.min(100, Math.round((paidSum / origAmt) * 100)) : 0);
-        var waUrl = buildWhatsAppUrl(d.phone || groupPhone, "سڵاو " + d.name + "\nکاڵا: " + d.item + "\nماوە: " + formatNumber(isArchive ? 0 : d.amount) + " د.ع");
+        var itemOverdue = isDebtOverdue(d, isArchive);
+        var waUrl = buildWhatsAppUrl(d.phone || groupPhone, "سڵاو " + d.name + "\nکاڵا: " + d.item + "\nماوە: " + formatNumber(isArchive ? 0 : d.amount) + " د.ع" + (d.dueDate && !isArchive ? "\nبەرواری دانەوە: " + d.dueDate : ""));
 
-        html += '<div class="album-item"><div class="album-item-top"><div class="album-item-title">📦 ' + escapeHTML(d.item) + '</div><div class="album-item-price-box"><div class="album-item-price">' + (isArchive ? 'واسڵ: ' + formatNumber(paidSum || origAmt) : 'ماوە: ' + formatNumber(d.amount)) + ' د.ع</div><div class="album-item-sub">سەرەکی: ' + formatNumber(origAmt) + ' د.ع (' + itemPct + '% دراو)</div></div></div>';
+        html += '<div class="album-item' + (itemOverdue ? ' overdue-item' : '') + '"><div class="album-item-top"><div class="album-item-title">📦 ' + escapeHTML(d.item) + '</div><div class="album-item-price-box"><div class="album-item-price">' + (isArchive ? 'واسڵ: ' + formatMoney(paidSum || origAmt) : 'ماوە: ' + formatMoney(d.amount)) + (privacyMode ? '' : ' د.ع') + '</div><div class="album-item-sub">سەرەکی: ' + formatMoney(origAmt) + (privacyMode ? '' : ' د.ع') + ' (' + itemPct + '% دراو)</div></div></div>';
         html += '<div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:' + itemPct + '%"></div></div>';
         if (Array.isArray(d.payments) && d.payments.length > 0) {
-          html += '<div class="payments-log"><div class="payments-log-title">💵 دراوەکان (' + formatNumber(paidSum) + ' د.ع)</div>' + d.payments.map(function(pl) { return '<div class="payment-row"><span>+' + formatNumber(pl.amount) + ' د.ع</span><span>📅 ' + escapeHTML(pl.date || '') + '</span></div>'; }).join("") + '</div>';
+          html += '<div class="payments-log"><div class="payments-log-title">💵 دراوەکان (' + formatMoney(paidSum) + (privacyMode ? '' : ' د.ع') + ')</div>' + d.payments.map(function(pl) { return '<div class="payment-row"><span>+' + formatMoney(pl.amount) + (privacyMode ? '' : ' د.ع') + '</span><span>📅 ' + escapeHTML(pl.date || '') + '</span></div>'; }).join("") + '</div>';
         }
-        html += '<div class="album-item-footer"><span class="debt-date">📅 ' + escapeHTML(d.date) + (isArchive && d.paidAt ? ' | ✅ ' + escapeHTML(d.paidAt) : '') + '</span><div class="action-btns">';
+        html += '<div class="album-item-footer"><span class="debt-date' + (itemOverdue ? ' overdue-text' : '') + '">📅 ' + escapeHTML(d.date) + (d.dueDate && !isArchive ? (itemOverdue ? ' | ⏰ دواکەوتوو: ' : ' | ⏳ دانەوە: ') + escapeHTML(d.dueDate) : '') + (isArchive && d.paidAt ? ' | ✅ ' + escapeHTML(d.paidAt) : '') + '</span><div class="action-btns">';
         if (!isArchive) {
           html += '<button type="button" class="btn-edit" data-id="' + d.id + '">✏️ دەستکاری</button><button type="button" class="btn-partial" data-id="' + d.id + '">💵 بەشێک</button>';
           html += '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn-whatsapp">واتسئەپ</a>';
@@ -1629,7 +1457,7 @@ header {
       b.addEventListener("click", function() {
         var id = Number(this.getAttribute("data-id")), idx = paidArchive.findIndex(function(it) { return Number(it.id) === id; }); if (idx === -1) return;
         var item = paidArchive.splice(idx, 1)[0], origAmt = Number(item.originalAmount) || getPaidTotal(item) || 0;
-        debts.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: origAmt, amount: origAmt, date: item.date, payments: [], paidAt: null });
+        debts.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: origAmt, amount: origAmt, date: item.date, dueDate: item.dueDate || "", payments: [], paidAt: null });
         openAlbums[normalizeName(item.name).toLowerCase()] = true; saveAndRender(); showToast("گەڕێندرایەوە ↩");
       });
     });
@@ -1641,7 +1469,7 @@ header {
           paidArchive.forEach(function(item) {
             if (normalizeName(item.name).toLowerCase() === key) {
               var origAmt = Number(item.originalAmount) || getPaidTotal(item) || 0;
-              debts.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: origAmt, amount: origAmt, date: item.date, payments: [], paidAt: null });
+              debts.unshift({ id: item.id, name: item.name, phone: item.phone || "", item: item.item, originalAmount: origAmt, amount: origAmt, date: item.date, dueDate: item.dueDate || "", payments: [], paidAt: null });
             } else keep.push(item);
           });
           paidArchive = keep; delete openArchiveAlbums[key]; openAlbums[key] = true; saveAndRender(); showToast("ئەلبوومەکە گەڕێندرایەوە ↩");
@@ -1668,6 +1496,7 @@ header {
 
   function saveAndRender() {
     try { localStorage.setItem(storageKey, JSON.stringify(debts)); localStorage.setItem(archiveStorageKey, JSON.stringify(paidArchive)); } catch (err) {}
+    checkBackupReminder();
     renderDebts(searchInput ? searchInput.value : "");
   }
 
@@ -1681,15 +1510,17 @@ header {
     var nameVal = normalizeName(customerNameInput.value), keyVal = nameVal.toLowerCase();
     var phoneVal = normalizePhone(customerPhoneInput.value) || findExistingPhoneForKey(keyVal);
     var itemVal = itemBoughtInput.value.trim(), amountVal = Number(document.getElementById("debtAmount").value), dateVal = document.getElementById("debtDate").value;
+    var dueVal = document.getElementById("dueDate").value || "";
     if (!nameVal || !itemVal || isNaN(amountVal) || amountVal <= 0) return;
     if (phoneVal) setPhoneForKey(keyVal, phoneVal);
-    debts.unshift({ id: Date.now(), name: nameVal, phone: phoneVal, item: itemVal, originalAmount: amountVal, amount: amountVal, date: dateVal, payments: [], paidAt: null });
+    debts.unshift({ id: Date.now(), name: nameVal, phone: phoneVal, item: itemVal, originalAmount: amountVal, amount: amountVal, date: dateVal, dueDate: dueVal, payments: [], paidAt: null });
     currentTab = "active"; openAlbums[keyVal] = true; saveAndRender();
-    customerNameInput.value = ""; customerPhoneInput.value = ""; itemBoughtInput.value = ""; document.getElementById("debtAmount").value = "";
+    customerNameInput.value = ""; customerPhoneInput.value = ""; itemBoughtInput.value = ""; document.getElementById("debtAmount").value = ""; document.getElementById("dueDate").value = "";
     showToast("قەرزەکە زیاد کرا ✨");
   });
 
   searchInput.addEventListener("input", function(e) { renderDebts(e.target.value); });
+  checkBackupReminder();
   renderDebts();
 })();
 </script>
