@@ -250,27 +250,30 @@ header {
   cursor: pointer;
 }
 
-.backup-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.backup-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
 
 .btn-backup,
-.btn-restore-backup {
-  padding: 11px 14px;
+.btn-restore-backup,
+.btn-pdf-all {
+  padding: 11px 10px;
   border-radius: 16px;
-  font-size: 0.83rem;
+  font-size: 0.79rem;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 5px;
   backdrop-filter: blur(12px);
   transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
 }
 
-.btn-backup:active, .btn-restore-backup:active, .btn-submit:active, .chip-btn:active, .nav-item:active { transform: scale(0.98); }
+.btn-backup:active, .btn-restore-backup:active, .btn-pdf-all:active, .btn-submit:active, .chip-btn:active, .nav-item:active { transform: scale(0.98); }
 .btn-backup { background: rgba(99, 102, 241, 0.14); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.34); }
 .btn-restore-backup { background: rgba(16, 185, 129, 0.13); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.34); }
+.btn-pdf-all { background: linear-gradient(135deg, #fbbf24, #d97706); color: #070a12; border: none; }
 
 .glass-panel {
   background: var(--card-glass);
@@ -500,13 +503,49 @@ header {
 .invoice-summary strong { color: #92400e; }
 .invoice-foot { margin-top: 10px; text-align: center; font-size: 0.74rem; color: #64748b; }
 
+#printAllSheet {
+  display: none;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 18px;
+  direction: rtl;
+}
+
+.print-album-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  page-break-inside: avoid;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
+
+.print-table th, .print-table td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 7px;
+  text-align: right;
+}
+
+.print-table th { background: #f1f5f9; }
+
 @media print {
-  body * { visibility: hidden; }
-  #invoiceModal, #invoiceModal * { visibility: visible; }
-  #invoiceModal { position: fixed; inset: 0; background: #ffffff; padding: 0; display: block !important; }
-  .modal-card { max-width: 100%; box-shadow: none; border: none; background: #ffffff; padding: 0; }
-  .modal-actions, .invoice-modal-header { display: none !important; }
-  .invoice-sheet { border: 1px solid #94a3b8; }
+  body:not(.print-all-mode) * { visibility: hidden; }
+  body:not(.print-all-mode) #invoiceModal,
+  body:not(.print-all-mode) #invoiceModal * { visibility: visible; }
+  body:not(.print-all-mode) #invoiceModal { position: fixed; inset: 0; background: #ffffff; padding: 0; display: block !important; }
+  body:not(.print-all-mode) .modal-card { max-width: 100%; box-shadow: none; border: none; background: #ffffff; padding: 0; }
+  body:not(.print-all-mode) .modal-actions,
+  body:not(.print-all-mode) .invoice-modal-header { display: none !important; }
+  body:not(.print-all-mode) .invoice-sheet { border: 1px solid #94a3b8; }
+
+  body.print-all-mode > *:not(#printAllSheet) { display: none !important; }
+  body.print-all-mode #printAllSheet { display: block !important; width: 100%; }
 }
 </style>
 </head>
@@ -584,6 +623,7 @@ header {
   <div class="backup-bar" id="backupBar">
     <button type="button" class="btn-backup" id="exportBackupBtn">📤 هەناردە (JSON)</button>
     <button type="button" class="btn-restore-backup" id="importBackupBtn">📥 هاوردە (JSON)</button>
+    <button type="button" class="btn-pdf-all" id="printAllPdfBtn">🖨 چاپ / PDF</button>
     <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
   </div>
 
@@ -642,6 +682,8 @@ header {
 
   <div class="debt-list" id="debtList"></div>
 </div>
+
+<div id="printAllSheet"></div>
 
 <nav class="bottom-nav" aria-label="هاتوچۆی خێرا">
   <button type="button" class="nav-item active" data-nav="active"><span>📁</span><span>قەرزەکان</span></button>
@@ -838,7 +880,6 @@ header {
     showToast("قەرزەکە گەڕێندرایەوە ↩");
   });
 
-  // Privacy Mode
   var privacyBtn = document.getElementById("privacyBtn");
   function refreshPrivacyButton() {
     privacyBtn.textContent = privacyMode ? "🙈" : "👁";
@@ -859,7 +900,6 @@ header {
     return (Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
-  // Backup Auto-Reminder
   var backupReminderEl = document.getElementById("backupReminder");
   var backupReminderTextEl = document.getElementById("backupReminderText");
   var reminderExportBtn = document.getElementById("reminderExportBtn");
@@ -891,7 +931,6 @@ header {
     backupReminderEl.classList.remove("show");
   });
 
-  // PIN Lock Logic + Confirm PIN
   var lockScreen = document.getElementById("lockScreen");
   var lockSubText = document.getElementById("lockSubText");
   var pinDots = document.querySelectorAll("#pinDots .pin-dot");
@@ -1056,6 +1095,8 @@ header {
   var exportBackupBtn = document.getElementById("exportBackupBtn");
   var importBackupBtn = document.getElementById("importBackupBtn");
   var importFileInput = document.getElementById("importFileInput");
+  var printAllPdfBtn = document.getElementById("printAllPdfBtn");
+  var printAllSheet = document.getElementById("printAllSheet");
 
   var partialModal = document.getElementById("partialModal");
   var partialModalInfo = document.getElementById("partialModalInfo");
@@ -1216,6 +1257,52 @@ header {
     }
     lines.push("", "کۆی سەرەکی: " + formatNumber(group.totalOriginal) + " دینار", "کۆی دراو: " + formatNumber(group.totalPaid) + " دینار", "کۆی ماوە: " + formatNumber(isArchive ? 0 : group.totalRemaining) + " دینار", "سوپاس بۆ متمانەتان.");
     return lines.join("\n");
+  }
+
+  if (printAllPdfBtn && printAllSheet) {
+    printAllPdfBtn.addEventListener("click", function() {
+      var isArchive = currentTab === "archive";
+      var groups = groupDebtsByCustomer(isArchive ? paidArchive : debts);
+
+      var sumOrig = 0, sumPaid = 0, sumRem = 0;
+      var cardsHtml = groups.map(function(g, idx) {
+        sumOrig += g.totalOriginal;
+        sumPaid += g.totalPaid;
+        sumRem += isArchive ? 0 : g.totalRemaining;
+
+        var rows = g.items.map(function(d, i) {
+          var paid = getPaidTotal(d);
+          var orig = Number(d.originalAmount) || (Number(d.amount) + paid);
+          var rem = isArchive ? 0 : (Number(d.amount) || 0);
+          var dueText = (!isArchive && d.dueDate) ? (d.dueDate + (isDebtOverdue(d, false) ? " ⚠️" : "")) : "-";
+          return "<tr><td>" + (i + 1) + "</td><td>" + escapeHTML(d.item) + "</td><td>" + escapeHTML(d.date || "-") + "</td><td>" + escapeHTML(dueText) + "</td><td>" + formatNumber(orig) + "</td><td>" + formatNumber(paid) + "</td><td>" + formatNumber(rem) + "</td></tr>";
+        }).join("");
+
+        return '<div class="print-album-box">' +
+          '<div style="display:flex;justify-content:space-between;font-weight:700;">' +
+            '<span>' + (idx + 1) + '. ' + escapeHTML(g.name) + (g.phone ? ' <span dir="ltr">(+' + escapeHTML(g.phone) + ')</span>' : '') + '</span>' +
+            '<span>ماوە: ' + formatNumber(isArchive ? 0 : g.totalRemaining) + ' د.ع</span>' +
+          '</div>' +
+          '<table class="print-table"><thead><tr><th>#</th><th>کاڵا</th><th>بەروار</th><th>دانەوە</th><th>سەرەکی</th><th>دراو</th><th>ماوە</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '</div>';
+      }).join("");
+
+      printAllSheet.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d97706;padding-bottom:8px;margin-bottom:12px;">' +
+          '<div><h2 style="margin:0;">یاسین فۆن ئیسماوا — هەموو ئەلبوومەکان</h2><small>' + (isArchive ? 'ئەرشیف' : 'قەرزە چالاکەکان') + ' • ' + getTodayString() + '</small></div>' +
+          '<div style="text-align:left;font-size:0.84rem;">ئەلبووم: <strong>' + groups.length + '</strong> | سەرەکی: <strong>' + formatNumber(sumOrig) + '</strong> | دراو: <strong>' + formatNumber(sumPaid) + '</strong> | ماوە: <strong>' + formatNumber(sumRem) + '</strong> د.ع</div>' +
+        '</div>' +
+        (cardsHtml || '<p>هیچ ئەلبوومێک نییە.</p>');
+
+      document.body.classList.add("print-all-mode");
+      var done = function() {
+        document.body.classList.remove("print-all-mode");
+        window.removeEventListener("afterprint", done);
+      };
+      window.addEventListener("afterprint", done);
+      window.print();
+      setTimeout(done, 1200);
+    });
   }
 
   function openEditDebtModal(debtId) {
