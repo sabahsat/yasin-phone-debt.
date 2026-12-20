@@ -657,14 +657,14 @@ header {
           <input type="number" id="debtAmount" class="form-control" placeholder="نموونە: 50000" min="1" required>
         </div>
         <div class="form-group">
-          <label for="debtDate">بەرواری کڕین</label>
-          <input type="date" id="debtDate" class="form-control" required>
+          <label for="debtDate">بەرواری کڕین (بە کەیفی خۆت)</label>
+          <input type="text" id="debtDate" class="form-control" placeholder="نموونە: 2026-12-20 یان دوێنێ" required>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="dueDate">بەرواری دانەوە / وەرگرتنەوە (بەپێی ویست)</label>
-        <input type="date" id="dueDate" class="form-control">
+        <label for="dueDate">بەرواری دانەوە / وەرگرتنەوە (بە کەیفی خۆت)</label>
+        <input type="text" id="dueDate" class="form-control" placeholder="نموونە: کۆتایی مانگ، دوای مووچە، یان 2027-01-05">
       </div>
 
       <button type="submit" class="btn-submit">+ زیادکردن بۆ ئەلبوومی قەرزدار</button>
@@ -733,7 +733,7 @@ header {
       </div>
       <div class="form-group">
         <label for="partialDate">بەرواری دانەوە</label>
-        <input type="date" id="partialDate" class="form-control" required>
+        <input type="text" id="partialDate" class="form-control" placeholder="نموونە: 2026-12-20 یان ئەمڕۆ" required>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-cancel" id="cancelPartialBtn">پاشگەزبوونەوە</button>
@@ -755,9 +755,9 @@ header {
       <div class="form-group"><label for="editItemInput">جۆری کاڵا</label><input type="text" id="editItemInput" class="form-control" required></div>
       <div class="grid-2">
         <div class="form-group"><label for="editOriginalInput">کۆی سەرەکی (دینار)</label><input type="number" id="editOriginalInput" class="form-control" min="1" required></div>
-        <div class="form-group"><label for="editDateInput">بەرواری کڕین</label><input type="date" id="editDateInput" class="form-control" required></div>
+        <div class="form-group"><label for="editDateInput">بەرواری کڕین</label><input type="text" id="editDateInput" class="form-control" placeholder="بە کەیفی خۆت بنووسە" required></div>
       </div>
-      <div class="form-group"><label for="editDueDateInput">بەرواری دانەوە</label><input type="date" id="editDueDateInput" class="form-control"></div>
+      <div class="form-group"><label for="editDueDateInput">بەرواری دانەوە</label><input type="text" id="editDueDateInput" class="form-control" placeholder="نموونە: کۆتایی مانگ یان 2027-01-05"></div>
       <div class="modal-actions">
         <button type="button" class="btn-cancel" id="cancelEditDebtBtn">پاشگەزبوونەوە</button>
         <button type="submit" class="btn-confirm-pay">✓ پاشەکەوتکردن</button>
@@ -860,7 +860,9 @@ header {
     if (isArchive) return false;
     if (!debt || !debt.dueDate) return false;
     if ((Number(debt.amount) || 0) <= 0) return false;
-    return String(debt.dueDate) < getTodayString();
+    var dueStr = String(debt.dueDate).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dueStr)) return false;
+    return dueStr < getTodayString();
   }
 
   var toastEl = document.getElementById("toastEl");
@@ -924,7 +926,7 @@ header {
     debts = loadArray(storageKey).map(normalizeDebtRecord);
     paidArchive = loadArray(archiveStorageKey).map(normalizeDebtRecord);
     var todayEl = document.getElementById("debtDate");
-    if (todayEl && !todayEl.value) todayEl.value = getTodayString();
+    if (todayEl && !todayEl.value.trim()) todayEl.value = getTodayString();
     checkBackupReminder();
     renderDebts(searchInput ? searchInput.value : "");
     showToast("داتاکان نوێ کرانەوە 🔄");
@@ -1398,8 +1400,8 @@ header {
     e.preventDefault();
     var idx = debts.findIndex(function(item) { return Number(item.id) === Number(activeEditDebtId); }); if (idx === -1) return;
     var target = debts[idx]; var newName = normalizeName(editNameInput.value); var newPhone = normalizePhone(editDebtPhoneInput.value);
-    var newItem = editItemInput.value.trim(); var newOrig = Number(editOriginalInput.value); var newDate = editDateInput.value || getTodayString();
-    var newDue = editDueDateInput.value || "";
+    var newItem = editItemInput.value.trim(); var newOrig = Number(editOriginalInput.value); var newDate = editDateInput.value.trim() || getTodayString();
+    var newDue = editDueDateInput.value.trim();
     if (!newName || !newItem || isNaN(newOrig) || newOrig <= 0) return;
     target.name = newName; target.phone = newPhone; target.item = newItem; target.originalAmount = newOrig;
     target.amount = Math.max(0, newOrig - getPaidTotal(target)); target.date = newDate; target.dueDate = newDue;
@@ -1542,7 +1544,7 @@ header {
   cancelPartialBtn.addEventListener("click", function() { partialModal.classList.remove("active"); });
   partialForm.addEventListener("submit", function(e) {
     e.preventDefault();
-    var paidVal = Number(partialAmountInput.value), paidDate = partialDateInput.value || getTodayString();
+    var paidVal = Number(partialAmountInput.value), paidDate = partialDateInput.value.trim() || getTodayString();
     var idx = debts.findIndex(function(item) { return Number(item.id) === Number(activePartialDebtId); }); if (idx === -1) return;
     var target = debts[idx];
     if (paidVal >= Number(target.amount)) {
@@ -1740,8 +1742,8 @@ header {
     e.preventDefault();
     var nameVal = normalizeName(customerNameInput.value), keyVal = nameVal.toLowerCase();
     var phoneVal = normalizePhone(customerPhoneInput.value) || findExistingPhoneForKey(keyVal);
-    var itemVal = itemBoughtInput.value.trim(), amountVal = Number(document.getElementById("debtAmount").value), dateVal = document.getElementById("debtDate").value;
-    var dueVal = document.getElementById("dueDate").value || "";
+    var itemVal = itemBoughtInput.value.trim(), amountVal = Number(document.getElementById("debtAmount").value), dateVal = document.getElementById("debtDate").value.trim() || getTodayString();
+    var dueVal = document.getElementById("dueDate").value.trim();
     if (!nameVal || !itemVal || isNaN(amountVal) || amountVal <= 0) return;
     if (phoneVal) setPhoneForKey(keyVal, phoneVal);
     debts.unshift({ id: Date.now(), name: nameVal, phone: phoneVal, item: itemVal, originalAmount: amountVal, amount: amountVal, date: dateVal, dueDate: dueVal, payments: [], paidAt: null });
